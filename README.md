@@ -6,6 +6,7 @@ Short, free guides for NGOs from India Partner Network. Each kit teaches one top
 | --- | --- |
 | `docs/` | The finished website, which GitHub Pages publishes. The builds write it, so do not edit it by hand. The one exception is the `google….html` file, which proves to Google Search Console that IPN owns the site. Keep it there. |
 | `kits/` | The parts each kit is made from, one folder per kit. |
+| `analytics/` | What the live site tells IPN's Amplitude project, and a test for it. See its README. |
 | `site-source/` | The parts of the front page that lists the kits: its words in each language (`words.cjs`), layout (`home.html`) and an icon for each kit (`icons/`). The header and footer copy www.indiapartnernetwork.org, so update them here when they change there. |
 
 ## Kits
@@ -25,6 +26,8 @@ node test.cjs
 cd ../../site-source
 node build-site.cjs
 node test-site.cjs
+cd ..
+node analytics/test.cjs
 ```
 
 A new kit also needs an icon in `site-source/icons/`, named after its folder.

@@ -48,7 +48,7 @@ function make(out,main,has,pages){
  if(!pages)settings.push(`const NAMES=${inline(names)},UPDATED=${inline(kit.updated)},LOGO=${inline(LOGO)},LOGOS=${inline(LOGOS)};`);
  const parts={'/*LANG*/':main,'<!--HEAD-->':head(main,!pages),'<!--BODY-->':view(T,{...shared,lang:main,seconds:times[main].v.d,LOGO,LOGOS,pages}),
   '/*TIMES*/':inline(Object.fromEntries(has.map(l=>[l,times[l]]))),'/*CONTENT*/':has.map(block).join('\n')+`\nconst T_ALL={${has.join()}};`,'/*SETTINGS*/':settings.join('\n'),
-  '/*VIEW*/':viewJs,'/*ART*/':artJs,'/*FONTS*/':fonts,'<!--AUDIO-->':has.map(l=>`<script type="text/plain" id="m-${l}-v">${b64(`assets/${l}-v.mp3`)}</script>`).join('\n')};
+  '/*VIEW*/':viewJs,'/*ART*/':artJs,'/*FONTS*/':fonts,'<!--ANALYTICS-->':pages?read('../../analytics/loader.html').trim().replace('{{KIT}}',kit.id):'','<!--AUDIO-->':has.map(l=>`<script type="text/plain" id="m-${l}-v">${b64(`assets/${l}-v.mp3`)}</script>`).join('\n')};
  let h=template;for(const k in parts){if(h.split(k).length!=2)throw Error(k+' should appear once in page.html');h=h.replace(k,()=>parts[k])}
  fs.mkdirSync(path.dirname(out),{recursive:true});fs.writeFileSync(out,h);
  console.log(out,(Buffer.byteLength(h)/1e6).toFixed(2)+' MB');

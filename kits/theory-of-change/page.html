@@ -84,6 +84,7 @@ blockquote{margin:0 0 1em;padding-inline-start:18px;border-inline-start:3px soli
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{header,nav,.next,.tabs,.bar,.big{display:none!important}}
 </style>
+<!--ANALYTICS-->
 </head>
 <body>
 <div id="app"><!--BODY--></div>
@@ -108,6 +109,9 @@ const pageFor=k=>location.protocol!='file:'?PAGES[k]:LIVE?new URL(PAGES[k],$('li
 const urls={};
 const mediaURL=k=>{const id=S.lang+'-'+k;if(!urls[id]){const b=atob($('#m-'+id).textContent.trim()),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);urls[id]=URL.createObjectURL(new Blob([u],{type:'audio/mpeg'}))}return urls[id]};
 let vid;
+// Reports what people do, never their answers. Only the live site listens: see the analytics folder.
+const tell=(name,more)=>window.kitEvents?.push(['Starter Kit '+name,more]);
+const tellSection=()=>tell('Section Opened',{section:page,...page=='learn'&&{format:S.tab}});
 
 let drawn=document.documentElement.lang; // the build has already written this language into the page
 function draw(){
@@ -122,7 +126,7 @@ function show(k){page=parts.includes(k)?k:'overview';parts.forEach(p=>$('#p-'+p)
  $$('.hint').forEach(h=>h.hidden=!!S.seen); // the pointer to the tabs goes once someone has used them
 
  $$('nav a').forEach(a=>{const on=a.hash=='#'+page;a.classList.toggle('on',on);on?(a.setAttribute('aria-current','page'),a.scrollIntoView({block:'nearest',inline:'nearest'})):a.removeAttribute('aria-current')});if(page!='learn')vid?.pause()}
-addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(k=='main')return;if(k!=page){S.seen=1;save()}show(k);scrollTo(0,0)});
+addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(k=='main')return;const was=page;if(k!=page){S.seen=1;save()}show(k);if(page!=was)tellSection();scrollTo(0,0)});
 function setTab(k){if(!T.learn.tabs[k])k='read';S.tab=k;save();$$('[data-tab]').forEach(b=>{const on=b.dataset.tab==k;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$('#pane-'+b.dataset.tab).hidden=!on});if(k!='watch')vid?.pause();}
 
 function media(){
@@ -135,7 +139,7 @@ function media(){
  const rig=(k,on,btn,seek,extra)=>{const m=new Audio();m.preload='auto';const ready=()=>{if(!m.src)m.src=mediaURL(k)};
   const tick=()=>{on(m.currentTime);if(!m.paused)requestAnimationFrame(tick)};
   const flip=p=>{$(btn).textContent=T.video.btn[+p];extra?.(p)};
-  m.onplay=()=>{flip(1);tick()};m.onpause=()=>flip(0);m.onseeked=()=>on(m.currentTime);
+  m.onplay=()=>{if(!m.told){m.told=1;tell('Video Played')}flip(1);tick()};m.onpause=()=>flip(0);m.onseeked=()=>on(m.currentTime);
   const wait=f=>document.readyState=='loading'&&!m.src&&(addEventListener('DOMContentLoaded',f,{once:true}),true); // the audio is at the end of the file and may still be arriving
   m.go=()=>{if(wait(m.go))return;ready();m.paused?m.play().catch(()=>flip(0)):m.pause()};
   m.to=t=>{if(wait(()=>m.to(t)))return on(t);ready();const f=()=>{m.currentTime=t};m.readyState?f():m.addEventListener('loadedmetadata',f,{once:true});on(t)};
@@ -151,17 +155,17 @@ function quiz(focus){
  }else{const[q,o,c,why]=Q[i],a=S.ans[i],d=a!=null;
   box.innerHTML=`<div class="prog" aria-hidden="true"><i style="width:${(i+(d?1:0))/n*100}%"></i></div><p class="small">${T.assess.progress(i+1,n)}</p><fieldset><legend id="res" tabindex="-1">${q}</legend>${o.map((x,j)=>`<button class="opt ${d&&j==c?'y':d&&j==a?'n':''}" data-o="${j}" ${d?'disabled':''}>${d&&j==c?'✓ ':d&&j==a?'✗ ':''}${x}</button>`).join('')}<p class="fb" role="status">${d?`<b>${a==c?T.assess.right:T.assess.wrong}</b> ${why}`:''}</p>${d?`<button class="btn" id="nq">${i==n-1?T.assess.finish:T.assess.nextQ}</button>`:''}</fieldset>`;
   $$('.opt').forEach(b=>b.onclick=()=>{S.ans[i]=+b.dataset.o;save();quiz();$('#nq').focus({preventScroll:true})});
-  if(d)$('#nq').onclick=()=>{S.q++;save();quiz(1)};
+  if(d)$('#nq').onclick=()=>{S.q++;save();quiz(1);if(S.q==n)tell('Quiz Finished')};
  }
  if(focus)$('#res').focus({preventScroll:true});
  $$('[data-ref]').forEach(a=>a.onclick=()=>{setTab('read');$$('article details').forEach(d=>d.open=d.id=='a-'+a.dataset.ref);setTimeout(()=>$('#a-'+a.dataset.ref).scrollIntoView(),50)});
 }
 function wire(){
- $$('[data-tab]').forEach((b,i,all)=>{b.onclick=()=>setTab(b.dataset.tab);b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=all[(i+d+all.length)%all.length];setTab(n.dataset.tab);n.focus()}}});
+ $$('[data-tab]').forEach((b,i,all)=>{const pick=k=>{const was=S.tab;setTab(k);if(S.tab!=was)tell('Format Opened',{format:S.tab})};b.onclick=()=>pick(b.dataset.tab);b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=all[(i+d+all.length)%all.length];pick(n.dataset.tab);n.focus()}}});
  $$('article details').forEach(d=>d.ontoggle=()=>{if(d.open){$$('article details').forEach(o=>o!=d&&(o.open=false))}}); // older browsers ignore name="article"
  $('#lang').onchange=e=>{const k=e.target.value;if(PAGES){e.target.value=S.lang;location.href=pageFor(k)+location.hash;return}S.lang=k;save();draw();$('#lang').focus({preventScroll:true})};
 }
-page=location.hash.slice(1)||'overview';draw();
+page=location.hash.slice(1)||'overview';draw();if(page!='overview')tellSection();
 }
 </script>
 <!-- Large files come last, so that the words are near the top of the page. -->

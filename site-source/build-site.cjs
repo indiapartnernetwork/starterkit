@@ -2,6 +2,7 @@
 // A kit is any folder in ../docs with an index.html that has a canonical link to a kit. Its card is read from its pages, so there is no list to keep up to date.
 // The one thing to add for a new kit is its icon: icons/<folder name>.svg
 //   index.html, hi/index.html   the front page, one per language in words.cjs      favicon.ico   the tab icon, which the kits use too
+//   analytics.js   counts use on the live site: see ../analytics
 //   sitemap.xml, robots.txt   for search engines      CNAME   the site's address, for GitHub Pages
 const fs=require('fs'),path=require('path');process.chdir(__dirname);
 const {IPN,links:LINKS,words:WORDS}=require('./words.cjs'),SVG=require('./footer-icons.json');
@@ -54,10 +55,12 @@ const fonts=[['Merriweather','merriweather-latin-wght-normal','U+0000-00FF,U+200
 for(const lang of langs){const T=WORDS[lang],url=HOME+folder(lang);
  // Links within the site are relative, so the page also works on a test server.
  const near=u=>(lang=='en'?'':'../')+u.replace(HOME,'')||'./';
- const parts={'<!--ALTERNATES-->':alternates.map(([l,u])=>`<link rel="alternate" hreflang="${l}" href="${u}">`).join('\n'),'<!--HEADER-->':header(T,lang,near),'<!--KITS-->':kits.map(k=>card(k,T,lang,near)).join('\n'),'<!--FOOTER-->':footer(T),'/*FONTS*/':fonts};
+ const parts={'<!--ALTERNATES-->':alternates.map(([l,u])=>`<link rel="alternate" hreflang="${l}" href="${u}">`).join('\n'),'<!--HEADER-->':header(T,lang,near),'<!--KITS-->':kits.map(k=>card(k,T,lang,near)).join('\n'),'<!--FOOTER-->':footer(T),'/*FONTS*/':fonts,'<!--ANALYTICS-->':fs.readFileSync('../analytics/loader.html','utf8').trim().replace('{{KIT}}','')};
  let h=fs.readFileSync('home.html','utf8').replace(/\{\{(\w+)\}\}/g,(_,k)=>{const v={HOME,URL:url,LANG:lang}[k]||T[k.toLowerCase()];if(!v)throw Error(`words.cjs has no "${k.toLowerCase()}" in ${lang}`);return v});
  for(const k in parts){if(h.split(k).length!=2)throw Error(k+' should appear once in home.html');h=h.replace(k,()=>parts[k])}
  fs.mkdirSync(SITE+folder(lang),{recursive:true});fs.writeFileSync(SITE+folder(lang)+'index.html',h)}
+// Amplitude's code and what we send it, in one file that every page on the live site shares.
+fs.writeFileSync(SITE+'analytics.js',fs.readdirSync('../analytics').filter(f=>/^amplitude-.*\.min\.js$/.test(f)).concat('analytics.js').map(f=>`/* ${f} */\n`+fs.readFileSync('../analytics/'+f,'utf8').trim()).join('\n;\n')+'\n');
 for(const f of ['preview.png','favicon.ico'])fs.copyFileSync('assets/'+f,SITE+f);
 
 const entry=(loc,date,links=[])=>` <url>\n  <loc>${loc}</loc>\n  <lastmod>${date}</lastmod>\n${links.map(([l,u])=>`  <xhtml:link rel="alternate" hreflang="${l}" href="${u}"/>\n`).join('')} </url>`;
