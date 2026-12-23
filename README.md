@@ -1,6 +1,6 @@
 # IPN Starter Kits
 
-Short, free guides for NGOs from India Partner Network. Each kit covers the basics and suggests options to explore further. This repository holds the website at `starterkit.indiapartnernetwork.org`.
+Free kits from India Partner Network that help NGOs learn a topic, test what they know, put it to use and find expert help. This repository holds the website at `starterkit.indiapartnernetwork.org`.
 
 | Folder | What it holds |
 | --- | --- |
@@ -29,6 +29,8 @@ node test-site.cjs
 cd ..
 node analytics/test.cjs
 ```
+
+If the front page's heading or its four points change, run `node make-previews.cjs` and then `node build-site.cjs` again, so that the picture shown with shared links matches.
 
 A new kit also needs an icon in `site-source/icons/`, named after its folder.
 

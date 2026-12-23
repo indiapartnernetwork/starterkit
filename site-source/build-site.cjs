@@ -9,7 +9,7 @@ const {IPN,links:LINKS,words:WORDS}=require('./words.cjs'),SVG=require('./footer
 const HOST='starterkit.indiapartnernetwork.org',HOME=`https://${HOST}/`,SITE='../docs/';
 const b64=f=>fs.readFileSync(f).toString('base64');
 const one=(h,re,what,file)=>{const m=h.match(re);if(!m)throw Error(`${file}: no ${what}`);return m[1]};
-const folder=l=>l=='en'?'':l+'/';
+const folder=l=>l=='en'?'':l+'/',preview=l=>l=='en'?'preview.png':`preview-${l}.png`;
 
 const kits=fs.readdirSync(SITE).filter(d=>!WORDS[d]&&fs.existsSync(SITE+d+'/index.html')).map(d=>{const file=d+'/index.html',h=fs.readFileSync(SITE+file,'utf8');
  const home=one(h,/<link rel="canonical" href="([^"]+)"/,'canonical link',file);
@@ -58,12 +58,12 @@ for(const lang of langs){const T=WORDS[lang],url=HOME+folder(lang);
  // Links within the site are relative, so the page also works on a test server.
  const near=u=>(lang=='en'?'':'../')+u.replace(HOME,'')||'./';
  const parts={'<!--ALTERNATES-->':alternates.map(([l,u])=>`<link rel="alternate" hreflang="${l}" href="${u}">`).join('\n'),'<!--HEADER-->':header(T,lang,near),'<!--HELPS-->':T.helps.map((t,i)=>`<li>${helpIcons[i]}<span>${t}</span></li>`).join(''),'<!--KITS-->':kits.map(k=>card(k,T,lang,near)).join('\n'),'<!--FOOTER-->':footer(T),'/*FONTS*/':fonts,'<!--ANALYTICS-->':fs.readFileSync('../analytics/loader.html','utf8').trim().replace('{{KIT}}','')};
- let h=fs.readFileSync('home.html','utf8').replace(/\{\{(\w+)\}\}/g,(_,k)=>{const v={HOME,URL:url,LANG:lang}[k]||T[k.toLowerCase()];if(!v)throw Error(`words.cjs has no "${k.toLowerCase()}" in ${lang}`);return v});
+ let h=fs.readFileSync('home.html','utf8').replace(/\{\{(\w+)\}\}/g,(_,k)=>{const v={HOME,URL:url,LANG:lang,PREVIEW:preview(lang)}[k]||T[k.toLowerCase()];if(!v)throw Error(`words.cjs has no "${k.toLowerCase()}" in ${lang}`);return v});
  for(const k in parts){if(h.split(k).length!=2)throw Error(k+' should appear once in home.html');h=h.replace(k,()=>parts[k])}
  fs.mkdirSync(SITE+folder(lang),{recursive:true});fs.writeFileSync(SITE+folder(lang)+'index.html',h)}
 // Amplitude's code and what we send it, in one file that every page on the live site shares.
 fs.writeFileSync(SITE+'analytics.js',fs.readdirSync('../analytics').filter(f=>/^amplitude-.*\.min\.js$/.test(f)).concat('analytics.js').map(f=>`/* ${f} */\n`+fs.readFileSync('../analytics/'+f,'utf8').trim()).join('\n;\n')+'\n');
-for(const f of ['preview.png','favicon.ico'])fs.copyFileSync('assets/'+f,SITE+f);
+for(const f of [...langs.map(preview),'favicon.ico'])fs.copyFileSync('assets/'+f,SITE+f);
 
 const entry=(loc,date,links=[])=>` <url>\n  <loc>${loc}</loc>\n  <lastmod>${date}</lastmod>\n${links.map(([l,u])=>`  <xhtml:link rel="alternate" hreflang="${l}" href="${u}"/>\n`).join('')} </url>`;
 fs.writeFileSync(SITE+'sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>
