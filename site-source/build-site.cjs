@@ -19,14 +19,14 @@ const kits=fs.readdirSync(SITE).filter(d=>!WORDS[d]&&fs.existsSync(SITE+d+'/inde
  // The card shows the kit's heading and the first sentence under it, in each of its languages.
  const pages=links.filter(([l])=>l!='x-default').map(([lang,url])=>{const f=url.replace(HOME,'')+'index.html',t=fs.readFileSync(SITE+f,'utf8');
   return {lang,url,name:names[lang],topic:one(t,/<h1>(.*?)<\/h1>/,'heading',f),says:one(t,/<h1>.*?<\/h1><p>(.*?[.।?!])(?:\s|<)/,'sentence under the heading',f)}});
- return {dir:d,links,pages,icon:fs.readFileSync(`icons/${d}.svg`,'utf8').trim(),minutes:one(h,/"timeRequired":"PT(\d+)M"/,'reading time',file),updated:one(h,/"dateModified":"([^"]+)"/,'date',file)}});
+ return {dir:d,links,pages,icon:fs.readFileSync(`icons/${d}.svg`,'utf8').trim(),updated:one(h,/"dateModified":"([^"]+)"/,'date',file)}});
 if(!kits.length)throw Error('No kits found in '+SITE);
 const latest=kits.map(k=>k.updated).sort().at(-1);
 
 const langs=Object.keys(WORDS),alternates=[...langs.map(l=>[l,HOME+folder(l)]),['x-default',HOME]];
 const ext='target="_blank" rel="noopener"';
 const line=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
-const clock=line('<circle cx="12" cy="12" r="9"/><path d="M12 7V12L15.500 14"/>'),globe=line('<circle cx="12" cy="12" r="9"/><path d="M3 12H21M12 3C7 8 7 16 12 21C17 16 17 8 12 3"/>');
+const globe=line('<circle cx="12" cy="12" r="9"/><path d="M3 12H21M12 3C7 8 7 16 12 21C17 16 17 8 12 3"/>');
 const png=f=>`data:image/png;base64,${b64(`assets/${f}.png`)}`;
 
 function header(T,lang,near){
@@ -48,7 +48,7 @@ ${T.foot.map((c,i)=>`<ul class="l${i+1}">${c.map((t,j)=>`<li><a href="${LINKS.fo
 // A kit that is not in this page's language yet still gets a card, in the kit's first language.
 function card(k,T,lang,near){
  const p=k.pages.find(p=>p.lang==lang)||k.pages[0],l=p.lang==lang?'':` lang="${p.lang}"`;
- return `<li class="card"><div class="pic">${k.icon}</div><div class="text"><h2${l}>${p.topic}</h2><p${l}>${p.says}</p><ul class="facts"><li>${clock}${T.mins.replace('{n}',k.minutes)}</li><li>${globe}${k.pages.map(q=>q==p?`<span lang="${q.lang}">${q.name}</span>`:`<a href="${near(q.url)}" lang="${q.lang}" hreflang="${q.lang}">${q.name}</a>`).join(' ')}</li></ul><a class="btn" href="${near(p.url)}" aria-label="${T.open}: ${p.topic}">${T.open}</a></div></li>`}
+ return `<li class="card"><div class="pic">${k.icon}</div><div class="text"><h2${l}>${p.topic}</h2><p${l}>${p.says}</p><ul class="facts"><li>${globe}${k.pages.map(q=>q==p?`<span lang="${q.lang}">${q.name}</span>`:`<a href="${near(q.url)}" lang="${q.lang}" hreflang="${q.lang}">${q.name}</a>`).join(' ')}</li></ul><a class="btn" href="${near(p.url)}" aria-label="${T.open}: ${p.topic}">${T.open}</a></div></li>`}
 
 const fonts=[['Merriweather','merriweather-latin-wght-normal','U+0000-00FF,U+2000-206F'],['Rubik','rubik-latin-wght-normal','U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212'],['Noto Sans Devanagari','noto-sans-devanagari-devanagari-wght-normal','U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF']]
  .map(([n,f,r])=>`@font-face{font-family:'${n}';font-weight:300 900;font-display:swap;src:url(data:font/woff2;base64,${b64(`assets/fonts/${f}.woff2`)}) format('woff2');unicode-range:${r}}`).join('\n');
