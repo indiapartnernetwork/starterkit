@@ -31,6 +31,6 @@ Commit the changed files, including `docs/`, to `main`. The README in the kit's 
 ## First-time setup
 
 1. In Settings > Pages, choose "Deploy from a branch", then the `main` branch and the `/docs` folder. GitHub needs the repository to be public, or the organisation to be on a paid plan.
-2. In the DNS for `indiapartnernetwork.org`, add a `CNAME` record: name `starterkit`, value `indiapartnernetwork.github.io`.
-3. Back in Settings > Pages, check that the custom domain is `starterkit.indiapartnernetwork.org`. Tick "Enforce HTTPS" once GitHub allows it, which can take up to a day.
+2. On the same page, set the custom domain to `starterkit.indiapartnernetwork.org`. Do this before the next step, so that nobody else can claim the address.
+3. In the DNS for `indiapartnernetwork.org`, add a `CNAME` record: name `starterkit`, value `indiapartnernetwork.github.io`. Tick "Enforce HTTPS" in Settings > Pages once GitHub allows it, which can take up to a day.
 4. Add the address to Google Search Console and submit `sitemap.xml`.
