@@ -4,7 +4,7 @@ Short, free guides for NGOs from India Partner Network. Each kit teaches one top
 
 | Folder | What it holds |
 | --- | --- |
-| `docs/` | The finished website, which GitHub Pages publishes. The builds write it, so do not edit it by hand. |
+| `docs/` | The finished website, which GitHub Pages publishes. The builds write it, so do not edit it by hand. The one exception is the `google….html` file, which proves to Google Search Console that IPN owns the site. Keep it there. |
 | `kits/` | The parts each kit is made from, one folder per kit. |
 | `site-source/` | The parts of the front page that lists the kits. |
 
