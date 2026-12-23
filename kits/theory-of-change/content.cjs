@@ -1,6 +1,6 @@
 // All words on the page live here, one block per language, in the same shape.
 const en = {
-name:'English', kit:'Starter Kit',hint:['{n} sections — click to explore','{n} sections — tap to explore'],topic:'Theory of Change', title:'Theory of Change Starter Kit',
+name:'English', kit:'Starter Kit',about:['What is a Starter Kit?','A Starter Kit is a short, free guide for NGOs. It teaches a single topic in about 15 minutes.'],hint:['{n} sections — click to explore','{n} sections — tap to explore'],topic:'Theory of Change', title:'Theory of Change Starter Kit',
 seo:{title:'What is a theory of change? A simple guide for NGOs',desc:'Learn what a theory of change is, its five parts, and how to make one in six steps. A free 15-minute guide for small NGOs, with an example and a short quiz.'},
 review:{by:'Reviewed by',who:'',updated:'Updated'},needsScript:'The video and the quiz need JavaScript switched on.',
 lede:'A theory of change explains how your work leads to the change you want, and why you believe it will. Learn the basics here, and then draft one for your own programme.',
@@ -96,7 +96,7 @@ assess:{h:'Check your understanding',p:'Seven short questions about a different 
 };
 
 const hi = {
-name:'हिन्दी', kit:'स्टार्टर किट',hint:['{n} भाग — देखने के लिए क्लिक करें','{n} भाग — देखने के लिए टैप करें'],topic:'थ्योरी ऑफ चेंज', title:'थ्योरी ऑफ चेंज स्टार्टर किट',
+name:'हिन्दी', kit:'स्टार्टर किट',about:['स्टार्टर किट क्या है?','स्टार्टर किट संस्थाओं के लिए एक छोटी और मुफ़्त गाइड है। यह लगभग 15 मिनट में एक विषय सिखाती है।'],hint:['{n} भाग — देखने के लिए क्लिक करें','{n} भाग — देखने के लिए टैप करें'],topic:'थ्योरी ऑफ चेंज', title:'थ्योरी ऑफ चेंज स्टार्टर किट',
 seo:{title:'थ्योरी ऑफ चेंज क्या है? संस्थाओं के लिए आसान गाइड',desc:'जानें कि थ्योरी ऑफ चेंज क्या है, इसके पाँच हिस्से कौन से हैं, और इसे छह कदमों में कैसे बनाएँ। छोटी संस्थाओं के लिए 15 मिनट की मुफ़्त गाइड, उदाहरण और छोटी क्विज़ के साथ।'},
 review:{by:'समीक्षा:',who:'',updated:'अपडेट:'},needsScript:'वीडियो और क्विज़ के लिए जावास्क्रिप्ट चालू करें।',
 lede:'थ्योरी ऑफ चेंज बताती है कि आपका काम उस बदलाव तक कैसे पहुँचेगा जो आप चाहते हैं, और आपको ऐसा भरोसा क्यों है। यहाँ बुनियादी बातें सीखें, और फिर अपने कार्यक्रम के लिए इसका मसौदा बनाएँ।',

@@ -7,14 +7,14 @@ const server=require('http').createServer((q,r)=>{let u=q.url.split('?')[0];if(u
 const run=async(lang,w,one)=>{const U=one?WEB+KIT.id+'/'+KIT.languages[lang]:file('starter-kit.html');const c=await b.newContext({viewport:{width:w,height:w>700?800:740},offline:!one,acceptDownloads:true});const p=await c.newPage();const er=[],o=[],h={};p.on('pageerror',e=>er.push(e.message));p.on('console',m=>m.type()=='error'&&er.push(m.text()));p.on('request',r=>/^http/.test(r.url())&&!r.url().startsWith(WEB)&&er.push('NET '+r.url()));
 if(one)await c.route(u=>!u.href.startsWith(WEB)&&/^http/.test(u.href),r=>r.abort());await p.goto(U+'?lang='+lang);await p.waitForTimeout(300);const n=(one?'site-':'')+lang+w;
 const snap=async k=>{await p.waitForTimeout(150);o.push(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth));h[k]=await p.evaluate(()=>document.body.scrollHeight);await p.screenshot({path:`shots/${n}-${k}.png`,fullPage:true})};
-await snap('overview');await p.click('a[href="#learn"].btn');await snap('read');
+await snap('overview');const tipShown=()=>p.isVisible('#about');await p.focus('.what button');let tip=await tipShown();await p.keyboard.press('Escape');tip=tip&&!await tipShown();await p.click('a[href="#learn"].btn');await snap('read');
 for(const t of['watch','more']){await p.click('#tab-'+t);if(t=='watch'){await p.click('#vbig');await p.waitForTimeout(900);await p.click('#vplay')}await snap(t)}
 await p.click('nav a[href="#apply"]');await snap('apply');const url=await p.getAttribute('#tool','href');await p.click('nav a[href="#assess"]');await p.click('[data-o="0"]');await snap('assess');await p.click('#nq');
 for(const a of[0,1,0,1,1,2]){await p.click(`[data-o="${a}"]`);await p.click('#nq')}await snap('result');const sc=await p.textContent('#res h3');
 await p.click('[data-ref]');await p.waitForTimeout(300);const ref=await p.evaluate(()=>[location.hash,document.querySelector('article details[open]').id,document.querySelectorAll('article details[open]').length]);
 await p.click('nav a[href="#help"]');await snap('help');await p.goBack();const back=await p.evaluate(()=>location.hash+!document.querySelector('#p-learn').hidden);
 await p.click('nav a[href="#help"]');await p.selectOption('#lang',lang=='en'?'hi':'en');await p.waitForFunction(l=>document.documentElement.lang==l&&document.querySelector('#main.on'),lang=='en'?'hi':'en');const kept=await p.isVisible('#p-help');await p.reload();const rl=await p.isVisible('#p-help');
-console.log(n,JSON.stringify({o,h,url,sc,ref,back,kept,rl,er}));await c.close()};
+console.log(n,JSON.stringify({o,h,tip,url,sc,ref,back,kept,rl,er}));await c.close()};
 for(const one of[0,1])await Promise.all([run('en',1200,one),run('hi',1200,one),run('en',375,one),run('hi',375,one)]);
 const c=await b.newContext({javaScriptEnabled:false,offline:true,viewport:{width:375,height:740}});
 for(const l in SITE){const T=require('./content.cjs')[l],p=await c.newPage();await p.goto(file(SITE[l]));const text=await p.textContent('main'),has=s=>text.includes(s);
