@@ -67,7 +67,10 @@ button{font:inherit;cursor:pointer}
 .w{max-width:1280px;margin:auto;padding-inline:22px}
 .band{background:#104782;color:#fff;padding-block:clamp(32px,5vw,56px)}
 h1{font:900 clamp(34px,5vw,42px)/1.25 Merriweather,"Noto Sans Devanagari",serif;margin:0 0 12px}
-.band p{max-width:38em;margin:0;font-size:clamp(17px,2vw,19px)}
+.band p{margin:0}.band .lead{margin-bottom:6px;font-size:clamp(18px,2vw,21px);line-height:1.5;font-weight:500}
+.helps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px 28px;margin-top:20px}
+.helps li{display:flex;gap:12px;font-size:16px;line-height:1.5}.helps b{font-weight:600;color:#f8dc81}
+.helps svg{flex:none;width:26px;height:26px;fill:none;stroke:#f8dc81;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .kits{padding-block:clamp(28px,4vw,48px) 72px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:24px}
 .card{position:relative;display:flex;flex-direction:column;overflow:hidden;background:#fff;border-radius:10px;box-shadow:0 2px 4px rgba(0,0,0,.075);transition:box-shadow .2s,transform .2s}
 .card:hover{box-shadow:0 10px 24px rgba(13,72,127,.16);transform:translateY(-3px)}
@@ -105,7 +108,7 @@ h2{margin:0 0 8px;font-size:22px;line-height:1.35;font-weight:600;color:#0d487f}
 <a class="skip" href="#kits">{{SKIP}}</a>
 <header class="top"><!--HEADER--></header>
 <main>
-<div class="band"><div class="w"><h1>{{H}}</h1><p>{{P}}</p></div></div>
+<div class="band"><div class="w"><h1>{{H}}</h1><p class="lead">{{P}}</p><p>{{EACH}}</p><ul class="helps"><!--HELPS--></ul></div></div>
 <ul class="w kits" id="kits">
 <!--KITS-->
 </ul>

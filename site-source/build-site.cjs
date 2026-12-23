@@ -27,6 +27,8 @@ const langs=Object.keys(WORDS),alternates=[...langs.map(l=>[l,HOME+folder(l)]),[
 const ext='target="_blank" rel="noopener"';
 const line=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const globe=line('<circle cx="12" cy="12" r="9"/><path d="M3 12H21M12 3C7 8 7 16 12 21C17 16 17 8 12 3"/>');
+// One small icon for each line of "helps" in words.cjs, in the same order: learn, check, apply, get help.
+const helpIcons=['<path d="M12 6C9 4 6 4 3 5V19C6 18 9 18 12 20C15 18 18 18 21 19V5C18 4 15 4 12 6V20"/>','<circle cx="12" cy="12" r="9"/><path d="M8 12.500L11 15.500L16.500 9.500"/>','<path d="M4 20L5 15.500L16 4.500L19.500 8L8.500 19ZM13.500 7L17 10.500"/>','<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20Q2.500 14 9 14T15.500 20M15.500 4.700A3.500 3.500 0 0 1 15.500 11.300M18 14.500Q21.500 15.800 21.500 20"/>'].map(line);
 const png=f=>`data:image/png;base64,${b64(`assets/${f}.png`)}`;
 
 function header(T,lang,near){
@@ -55,7 +57,7 @@ const fonts=[['Merriweather','merriweather-latin-wght-normal','U+0000-00FF,U+200
 for(const lang of langs){const T=WORDS[lang],url=HOME+folder(lang);
  // Links within the site are relative, so the page also works on a test server.
  const near=u=>(lang=='en'?'':'../')+u.replace(HOME,'')||'./';
- const parts={'<!--ALTERNATES-->':alternates.map(([l,u])=>`<link rel="alternate" hreflang="${l}" href="${u}">`).join('\n'),'<!--HEADER-->':header(T,lang,near),'<!--KITS-->':kits.map(k=>card(k,T,lang,near)).join('\n'),'<!--FOOTER-->':footer(T),'/*FONTS*/':fonts,'<!--ANALYTICS-->':fs.readFileSync('../analytics/loader.html','utf8').trim().replace('{{KIT}}','')};
+ const parts={'<!--ALTERNATES-->':alternates.map(([l,u])=>`<link rel="alternate" hreflang="${l}" href="${u}">`).join('\n'),'<!--HEADER-->':header(T,lang,near),'<!--HELPS-->':T.helps.map((t,i)=>`<li>${helpIcons[i]}<span>${t}</span></li>`).join(''),'<!--KITS-->':kits.map(k=>card(k,T,lang,near)).join('\n'),'<!--FOOTER-->':footer(T),'/*FONTS*/':fonts,'<!--ANALYTICS-->':fs.readFileSync('../analytics/loader.html','utf8').trim().replace('{{KIT}}','')};
  let h=fs.readFileSync('home.html','utf8').replace(/\{\{(\w+)\}\}/g,(_,k)=>{const v={HOME,URL:url,LANG:lang}[k]||T[k.toLowerCase()];if(!v)throw Error(`words.cjs has no "${k.toLowerCase()}" in ${lang}`);return v});
  for(const k in parts){if(h.split(k).length!=2)throw Error(k+' should appear once in home.html');h=h.replace(k,()=>parts[k])}
  fs.mkdirSync(SITE+folder(lang),{recursive:true});fs.writeFileSync(SITE+folder(lang)+'index.html',h)}
