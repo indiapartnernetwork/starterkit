@@ -1,0 +1,26 @@
+// Every word on the front page, one block per language, in the same shape. The menu and footer follow www.indiapartnernetwork.org: when they change there, change them here.
+const IPN='https://www.indiapartnernetwork.org/';
+const links={nav:[IPN,IPN+'donor-connects',IPN+'event-list',IPN+'wp/resources',IPN+'wp/directory',IPN+'assessment/assessment-list'],
+ foot:[[IPN+'about-us',IPN+'membership-benefits','https://forms.clickup.com/3504296/f/3ay58-169384/93W220PIK0LMJHYB72'],
+  ['https://blog.indiapartnernetwork.org/','https://drive.google.com/file/d/18sRcP2AkN1dGnFuPCuzWDkTtlMw81OY8/view','https://partnership.indiapartnernetwork.org/'],
+  [IPN+'terms-condition',IPN+'privacy-policy','https://faq.indiapartnernetwork.org/']]};
+const sattva=t=>`<a href="https://www.sattva.co.in/" target="_blank" rel="noopener">${t}</a>`;
+const en={name:'English',english:'English',
+ title:'IPN Starter Kits: short, free guides for NGOs',
+ desc:'Short, free guides for NGOs from India Partner Network. Each one teaches a single topic in about 15 minutes, in English and Hindi.',
+ share:'Each guide teaches a single topic in about 15 minutes, in English and Hindi.',
+ h:'Starter Kits',p:'Short, free guides for NGOs. Each one teaches a single topic in about 15 minutes.',
+ open:'Open the kit',mins:'{n} minutes',
+ skip:'Skip to the kits',menu:'Menu',language:'Select Language',nav:['Home','Donor Connects','Events &amp; Campaigns','Resources','Directory','Assessments'],fresh:'New',login:'Login',signup:'Signup',up:'Go Up',
+ about:[`India Partner Network is incubated by ${sattva('Sattva Consulting')}, a leading impact consulting firm working with foundations, corporations, and social enterprises across Asia and Africa.`,'IPN is housed under <b>ReadyNext IPN Foundation</b>, a Section 8 company created to carry this mission forward.'],
+ foot:[['About Us','Membership Benefits','Help &amp; Support'],['Blog','IPN Report 2026','Partnership Catalogue'],['Terms &amp; Conditions','Privacy Policy','FAQs']]};
+const hi={name:'हिन्दी',english:'Hindi',
+ title:'IPN स्टार्टर किट: संस्थाओं के लिए छोटी और मुफ़्त गाइड',
+ desc:'India Partner Network की ओर से संस्थाओं के लिए छोटी और मुफ़्त गाइड। हर गाइड लगभग 15 मिनट में एक विषय सिखाती है, हिन्दी और अंग्रेज़ी में।',
+ share:'हर गाइड लगभग 15 मिनट में एक विषय सिखाती है, हिन्दी और अंग्रेज़ी में।',
+ h:'स्टार्टर किट',p:'संस्थाओं के लिए छोटी और मुफ़्त गाइड। हर गाइड लगभग 15 मिनट में एक विषय सिखाती है।',
+ open:'किट खोलें',mins:'{n} मिनट',
+ skip:'सीधे किट पर जाएँ',menu:'मेन्यू',language:'भाषा चुनें',nav:['होम','डोनर कनेक्ट्स','कार्यक्रम और अभियान','संसाधन','डायरेक्टरी','असेसमेंट'],fresh:'नया',login:'लॉगिन',signup:'साइन अप',up:'ऊपर जाएँ',
+ about:[`India Partner Network को ${sattva('Sattva Consulting')} ने शुरू किया है। यह एक प्रमुख सामाजिक प्रभाव सलाहकार संस्था है, जो एशिया और अफ़्रीका में फ़ाउंडेशनों, कंपनियों और सामाजिक उद्यमों के साथ काम करती है।`,'IPN का संचालन <b>ReadyNext IPN Foundation</b> के तहत होता है। यह सेक्शन 8 कंपनी इसी मिशन को आगे बढ़ाने के लिए बनाई गई है।'],
+ foot:[['हमारे बारे में','सदस्यता के लाभ','सहायता'],['ब्लॉग','IPN रिपोर्ट 2026','साझेदारी कैटलॉग'],['नियम और शर्तें','गोपनीयता नीति','सामान्य प्रश्न']]};
+module.exports={IPN,links,words:{en,hi}};

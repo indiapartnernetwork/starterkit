@@ -6,7 +6,7 @@ Short, free guides for NGOs from India Partner Network. Each kit teaches one top
 | --- | --- |
 | `docs/` | The finished website, which GitHub Pages publishes. The builds write it, so do not edit it by hand. |
 | `kits/` | The parts each kit is made from, one folder per kit. |
-| `site-source/` | The parts of the front page that lists the kits. |
+| `site-source/` | The parts of the front page that lists the kits: its words in each language (`words.cjs`), layout (`home.html`) and an icon for each kit (`icons/`). The header and footer copy www.indiapartnernetwork.org, so update them here when they change there. |
 
 ## Kits
 
@@ -24,7 +24,10 @@ node build.cjs
 node test.cjs
 cd ../../site-source
 node build-site.cjs
+node test-site.cjs
 ```
+
+A new kit also needs an icon in `site-source/icons/`, named after its folder.
 
 Commit the changed files, including `docs/`, to `main`. The README in the kit's folder explains each file, and how to make a new kit.
 

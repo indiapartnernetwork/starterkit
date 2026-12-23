@@ -3,3 +3,4 @@ node_modules/
 /kits/*/shots/
 /kits/*/frames-*/
 /kits/*/video-*.mp4
+/site-source/shots/
