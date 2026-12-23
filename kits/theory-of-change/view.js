@@ -4,7 +4,7 @@ const ico=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${{globe:'<c
 const mins=s=>Math.max(1,Math.round(s/60));
 const ext='target="_blank" rel="noopener"';
 // A kit with no "apply" (or any other part) in its content simply has no such tab.
-const partsOf=T=>['overview','learn','apply','assess','help'].filter(k=>k=='overview'||T[k]);
+const partsOf=T=>['overview','learn','assess','apply','help'].filter(k=>k=='overview'||T[k]);
 function view(T,o){
  const parts=partsOf(T);
  const fill=s=>s.replace('{v}',mins(o.seconds)).replace('{n}',T.help.more.length);
@@ -24,10 +24,10 @@ function view(T,o){
 <div id="pane-more" role="tabpanel" aria-labelledby="tab-more"><ul class="more">${T.help.more.map(m=>`<li><span>${T.help.types[m[0]]}</span><a href="${m[4]}" ${ext}>${m[1]}</a><span>${m[2]} · ${m[3]}</span></li>`).join('')}</ul></div>
 ${next('learn')}</div></section>
 
+<section id="p-assess">${band(T.assess)}<div class="w body"><div id="quiz"><noscript><p class="nojs">${T.needsScript}</p></noscript><ol>${T.assess.q.map(([q,opts,c,why])=>`<li><p><b>${q}</b></p><ul>${opts.map(x=>`<li>${x}</li>`).join('')}</ul><p>${T.assess.right} <b>${opts[c]}.</b> ${why}</p></li>`).join('')}</ol></div>${next('assess')}</div></section>
+
 ${T.apply?`<section id="p-apply">${band(T.apply)}<div class="w body">
 <div class="card tool"><div><h3>${T.apply.name}</h3><p class="small">${T.apply.by}</p><p>${T.apply.d}</p><ul>${T.apply.facts.map(f=>`<li>${f}</li>`).join('')}</ul><a class="btn" id="tool" href="${T.apply.url}" ${ext}>${T.apply.open}</a></div><div class="shot">${svg(640,360,videoArt[3]({...T.kinds},T.video.art))}</div></div>${next('apply')}</div></section>`:''}
-
-<section id="p-assess">${band(T.assess)}<div class="w body"><div id="quiz"><noscript><p class="nojs">${T.needsScript}</p></noscript><ol>${T.assess.q.map(([q,opts,c,why])=>`<li><p><b>${q}</b></p><ul>${opts.map(x=>`<li>${x}</li>`).join('')}</ul><p>${T.assess.right} <b>${opts[c]}.</b> ${why}</p></li>`).join('')}</ol></div>${next('assess')}</div></section>
 
 <section id="p-help">${band(T.help)}<div class="w body">
 <h3 class="grp">${T.help.people[0]}</h3><div class="cards">${T.help.people[1].map(p=>`<div class="card"><h4>${p[0]}</h4><p class="role">${p[1]}</p><p>${p[2]}</p><a class="btn q" href="${esc(p[3])}" ${ext}>${p[4]}</a></div>`).join('')}</div>
