@@ -1,0 +1,37 @@
+// The page's HTML, for one language. The build writes it into each file; the combined file also uses it to switch language.
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const ico=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${{globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12H21M12 3C7 8 7 16 12 21C17 16 17 8 12 3"/>',read:'<path d="M12 6C9 4 6 4 3 5V19C6 18 9 18 12 20C15 18 18 18 21 19V5C18 4 15 4 12 6V20"/>',watch:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9L15 12L10 15Z"/>',more:'<path d="M10 14L20 4M14 4H20V10M18 14V20H4V6H10"/>'}[k]}</svg>`;
+const mins=s=>Math.max(1,Math.round(s/60));
+const ext='target="_blank" rel="noopener"';
+// A kit with no "apply" (or any other part) in its content simply has no such tab.
+const partsOf=T=>['overview','learn','apply','assess','help'].filter(k=>k=='overview'||T[k]);
+function view(T,o){
+ const parts=partsOf(T);
+ const fill=s=>s.replace('{v}',mins(o.seconds)).replace('{n}',T.help.more.length);
+ const next=k=>{const n=parts[parts.indexOf(k)+1];return n?`<p class="next"><a href="#${n}">${T.nextTab}${T.parts[n]} →</a></p>`:''};
+ const hint=(i,d)=>`<span class="hint h${i}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${T.hint[i].replace('{n}',parts.length)}</span>`;
+ const band=x=>`<div class="band"><div class="w"><p class="eye">${T.topic}</p><h2>${x.h}</h2><p>${x.p}</p></div></div>`;
+ return `<a class="skip" href="#main">${T.skip}</a>
+<header><div class="w"><a href="https://www.indiapartnernetwork.org/" ${ext}><img src="${o.LOGO}" width="125" height="48" alt="India Partner Network"></a><b class="kit">${T.kit}</b><label class="lang">${ico('globe')}<select id="lang" aria-label="${T.langLabel}">${Object.keys(o.names).map(k=>`<option value="${k}" lang="${k}" ${k==o.lang?'selected':''}>${o.names[k]}</option>`).join('')}</select></label>${o.pages?`<noscript>${Object.keys(o.names).filter(k=>k!=o.lang).map(k=>`<a href="${o.pages[k]}" lang="${k}" hreflang="${k}">${o.names[k]}</a>`).join(' ')}</noscript>`:''}</div><div class="w">${hint(1,'M12 4V20M6 14L12 20L18 14')}</div></header>
+<nav aria-label="${T.title}"><div class="w">${parts.map(k=>`<a href="#${k}">${T.parts[k]}</a>`).join('')}${hint(0,'M20 12H4M10 6L4 12L10 18')}</div></nav>
+<main id="main" tabindex="-1">
+<section id="p-overview"><div class="band hero"><div class="w"><h1>${T.topic}</h1><p>${T.lede}</p><a class="btn on" href="#learn">${T.start}</a></div></div><div class="w body"><ol class="chain">${T.hero.map(([k,s],i)=>`<li>${svg(120,92,heroArt[i])}<div><b>${T.kinds[k]}</b><span>${s}</span></div></li>`).join('')}</ol><p class="small">${T.ex.note}</p></div></section>
+
+<section id="p-learn">${band(T.learn)}<div class="w body">
+<div class="tabs" role="tablist">${Object.keys(T.learn.tabs).map(k=>`<button role="tab" id="tab-${k}" aria-controls="pane-${k}" data-tab="${k}">${ico(k)}<b>${T.learn.tabs[k][0]}</b><span>${fill(T.learn.tabs[k][1])}</span></button>`).join('')}</div>
+<div id="pane-read" role="tabpanel" aria-labelledby="tab-read"><article>${T.article.map(([id,h,b])=>`<details id="a-${id}" name="article"><summary><h3>${h}</h3></summary>`+b.map(([k,v,by])=>k=='p'?`<p>${v}</p>`:k=='quote'?`<blockquote><p>${v}</p><cite class="small">${by}</cite></blockquote>`:k=='table'?`<table><thead><tr>${v[0].map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${v.slice(1).map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`:`<${k}>${v.map(([a,c])=>`<li><b>${a}</b> ${c}</li>`).join('')}</${k}>`).join('')+'</details>').join('')}</article><p class="small src"><b>${T.sources[0]}.</b> ${T.sources[1]}</p><p class="small src">${T.review.who?`${T.review.by} ${T.review.who} · `:''}${T.review.updated} <time datetime="${o.updated}">${new Date(o.updated).toLocaleDateString(o.lang+'-IN',{month:'long',year:'numeric',timeZone:'UTC'})}</time></p></div>
+<div id="pane-watch" role="tabpanel" aria-labelledby="tab-watch"><div class="stage"><div id="scene"></div><button class="big" id="vbig" aria-label="${T.video.play}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1L18 10L3 19Z" fill="${C.ink}"/></svg></button></div><p class="cap" id="cap">${T.video.scenes.flat().join(' ')}</p><div class="bar"><button class="btn" id="vplay">${T.video.btn[0]}</button><input type="range" id="vseek" min="0" max="${o.seconds}" step="0.1" value="0" aria-label="${T.video.seek}"><span id="vtime"></span></div></div>
+<div id="pane-more" role="tabpanel" aria-labelledby="tab-more"><ul class="more">${T.help.more.map(m=>`<li><span>${T.help.types[m[0]]}</span><a href="${m[4]}" ${ext}>${m[1]}</a><span>${m[2]} · ${m[3]}</span></li>`).join('')}</ul></div>
+${next('learn')}</div></section>
+
+${T.apply?`<section id="p-apply">${band(T.apply)}<div class="w body">
+<div class="card tool"><div><h3>${T.apply.name}</h3><p class="small">${T.apply.by}</p><p>${T.apply.d}</p><ul>${T.apply.facts.map(f=>`<li>${f}</li>`).join('')}</ul><a class="btn" id="tool" href="${T.apply.url}" ${ext}>${T.apply.open}</a></div><div class="shot">${svg(640,360,videoArt[3]({...T.kinds},T.video.art))}</div></div>${next('apply')}</div></section>`:''}
+
+<section id="p-assess">${band(T.assess)}<div class="w body"><div id="quiz"><noscript><p class="nojs">${T.needsScript}</p></noscript><ol>${T.assess.q.map(([q,opts,c,why])=>`<li><p><b>${q}</b></p><ul>${opts.map(x=>`<li>${x}</li>`).join('')}</ul><p>${T.assess.right} <b>${opts[c]}.</b> ${why}</p></li>`).join('')}</ol></div>${next('assess')}</div></section>
+
+<section id="p-help">${band(T.help)}<div class="w body">
+<h3 class="grp">${T.help.people[0]}</h3><div class="cards">${T.help.people[1].map(p=>`<div class="card"><h4>${p[0]}</h4><p class="role">${p[1]}</p><p>${p[2]}</p><a class="btn q" href="${esc(p[3])}" ${ext}>${p[4]}</a></div>`).join('')}</div>
+<h3 class="grp">${T.help.orgs[0]}</h3><div class="orgs">${T.help.orgs[1].map(([k,n,d])=>`<a class="card" href="https://www.indiapartnernetwork.org/wp/directory/?hp_listing=${k}" ${ext}><span class="logo"><img src="${o.LOGOS[k]}" alt=""></span><b>${n}</b><span>${d}</span></a>`).join('')}</div>
+<a class="btn" id="directory" href="${esc(T.help.orgs[3])}" ${ext}>${T.help.orgs[2]}</a></div></section>
+</main>`;
+}

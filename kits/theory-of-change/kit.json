@@ -1,0 +1,13 @@
+{
+  "id": "theory-of-change",
+  "site": "https://starterkit.indiapartnernetwork.org/",
+  "live": true,
+  "updated": "2026-12-23",
+  "minutes": 15,
+  "subject": "https://en.wikipedia.org/wiki/Theory_of_change",
+  "citations": [
+    "https://www.thinknpc.org/resource-hub/ten-steps/",
+    "https://intrac.org/wpcms/wp-content/uploads/2016/09/Theory-of-change_A-Guide-for-Small-and-Diaspora-NGOs-1.pdf"
+  ],
+  "languages": { "en": "", "hi": "hi/" }
+}

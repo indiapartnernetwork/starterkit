@@ -1,0 +1,5 @@
+node_modules/
+/kits/*/starter-kit.html
+/kits/*/shots/
+/kits/*/frames-*/
+/kits/*/video-*.mp4

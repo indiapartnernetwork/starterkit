@@ -1,0 +1,22 @@
+// Opens the combined file with no internet, and each one-language page on a local server that blocks everything else, on desktop and phone widths, and clicks through them. Then reads each page with scripts off, as many AI crawlers do.
+// Good result: every number in "o" is 0 (nothing overflows), "er" is empty (no errors, no network use) and every line of the last part says true. Screenshots go to shots/.
+const path=require('path');let pw;try{pw=require('playwright')}catch(e){pw=require('/opt/node22/lib/node_modules/playwright')}const {chromium}=pw;process.chdir(__dirname);
+require('fs').mkdirSync('shots',{recursive:true});
+const server=require('http').createServer((q,r)=>{let u=q.url.split('?')[0];if(u.endsWith('/'))u+='index.html';require('fs').readFile('../../docs'+path.normalize(u),(e,d)=>{r.writeHead(e?404:200,{'content-type':u.endsWith('.html')?'text/html':'application/octet-stream'});r.end(d)})});
+(async()=>{await new Promise(f=>server.listen(0,'127.0.0.1',f));const WEB=`http://127.0.0.1:${server.address().port}/`;const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});const file=f=>'file://'+path.resolve(f),KIT=require('./kit.json'),SITE=Object.fromEntries(Object.entries(KIT.languages).map(([l,d])=>[l,`../../docs/${KIT.id}/${d}index.html`]));
+const run=async(lang,w,one)=>{const U=one?WEB+KIT.id+'/'+KIT.languages[lang]:file('starter-kit.html');const c=await b.newContext({viewport:{width:w,height:w>700?800:740},offline:!one,acceptDownloads:true});const p=await c.newPage();const er=[],o=[],h={};p.on('pageerror',e=>er.push(e.message));p.on('console',m=>m.type()=='error'&&er.push(m.text()));p.on('request',r=>/^http/.test(r.url())&&!r.url().startsWith(WEB)&&er.push('NET '+r.url()));
+if(one)await c.route(u=>!u.href.startsWith(WEB)&&/^http/.test(u.href),r=>r.abort());await p.goto(U+'?lang='+lang);await p.waitForTimeout(300);const n=(one?'site-':'')+lang+w;
+const snap=async k=>{await p.waitForTimeout(150);o.push(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth));h[k]=await p.evaluate(()=>document.body.scrollHeight);await p.screenshot({path:`shots/${n}-${k}.png`,fullPage:true})};
+await snap('overview');await p.click('a[href="#learn"].btn');await snap('read');
+for(const t of['watch','more']){await p.click('#tab-'+t);if(t=='watch'){await p.click('#vbig');await p.waitForTimeout(900);await p.click('#vplay')}await snap(t)}
+await p.click('nav a[href="#apply"]');await snap('apply');const url=await p.getAttribute('#tool','href');await p.click('nav a[href="#assess"]');await p.click('[data-o="0"]');await snap('assess');await p.click('#nq');
+for(const a of[0,1,0,1,1,2]){await p.click(`[data-o="${a}"]`);await p.click('#nq')}await snap('result');const sc=await p.textContent('#res h3');
+await p.click('[data-ref]');await p.waitForTimeout(300);const ref=await p.evaluate(()=>[location.hash,document.querySelector('article details[open]').id,document.querySelectorAll('article details[open]').length]);
+await p.click('nav a[href="#help"]');await snap('help');await p.goBack();const back=await p.evaluate(()=>location.hash+!document.querySelector('#p-learn').hidden);
+await p.click('nav a[href="#help"]');await p.selectOption('#lang',lang=='en'?'hi':'en');await p.waitForFunction(l=>document.documentElement.lang==l&&document.querySelector('#main.on'),lang=='en'?'hi':'en');const kept=await p.isVisible('#p-help');await p.reload();const rl=await p.isVisible('#p-help');
+console.log(n,JSON.stringify({o,h,url,sc,ref,back,kept,rl,er}));await c.close()};
+for(const one of[0,1])await Promise.all([run('en',1200,one),run('hi',1200,one),run('en',375,one),run('hi',375,one)]);
+const c=await b.newContext({javaScriptEnabled:false,offline:true,viewport:{width:375,height:740}});
+for(const l in SITE){const T=require('./content.cjs')[l],p=await c.newPage();await p.goto(file(SITE[l]));const text=await p.textContent('main'),has=s=>text.includes(s);
+await p.screenshot({path:`shots/noscript-${l}.png`,fullPage:true});
+console.log('no script',l,JSON.stringify({title:await p.title()==T.seo.title,article:T.article.every(a=>has(a[1])&&a[2].every(([k,v])=>k!='p'||has(v))),quiz:T.assess.q.every(q=>has(q[0])),video:has(T.video.scenes[0][0]),help:has(T.help.orgs[1][0][1]),otherLanguage:await p.locator('header a[hreflang]').count()==1,data:!!JSON.parse(await p.textContent('script[type="application/ld+json"]')).headline}))}await b.close();server.close()})()

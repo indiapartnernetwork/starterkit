@@ -1,2 +1,36 @@
-# starterkit
-IPN Starter Kits for various areas
+# IPN Starter Kits
+
+Short, free guides for NGOs from India Partner Network. Each kit teaches one topic in about 15 minutes. This repository holds the website at `starterkit.indiapartnernetwork.org`.
+
+| Folder | What it holds |
+| --- | --- |
+| `docs/` | The finished website, which GitHub Pages publishes. The builds write it, so do not edit it by hand. |
+| `kits/` | The parts each kit is made from, one folder per kit. |
+| `site-source/` | The parts of the front page that lists the kits. |
+
+## Kits
+
+| Kit | Address |
+| --- | --- |
+| Theory of Change | `/theory-of-change/` in English, `/theory-of-change/hi/` in Hindi |
+
+## Changing a kit
+
+You need Node. The tests also need Playwright.
+
+```
+cd kits/theory-of-change
+node build.cjs
+node test.cjs
+cd ../../site-source
+node build-site.cjs
+```
+
+Commit the changed files, including `docs/`, to `main`. The README in the kit's folder explains each file, and how to make a new kit.
+
+## First-time setup
+
+1. In Settings > Pages, choose "Deploy from a branch", then the `main` branch and the `/docs` folder. GitHub needs the repository to be public, or the organisation to be on a paid plan.
+2. In the DNS for `indiapartnernetwork.org`, add a `CNAME` record: name `starterkit`, value `indiapartnernetwork.github.io`.
+3. Back in Settings > Pages, check that the custom domain is `starterkit.indiapartnernetwork.org`. Tick "Enforce HTTPS" once GitHub allows it, which can take up to a day.
+4. Add the address to Google Search Console and submit `sitemap.xml`.
