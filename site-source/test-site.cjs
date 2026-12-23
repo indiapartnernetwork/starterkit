@@ -14,6 +14,6 @@ await Promise.all(langs.flatMap(l=>[360,390,768,1000,1366].map(async w=>{const c
  await p.click('.lang summary');no(await p.isVisible('.panel'),'language panel does not open');no(await wide()<=0,'language panel too wide');await p.screenshot({path:`shots/${l}-${w}-lang.png`});
  const other=langs.find(x=>x!=l);await p.click(`.panel a[hreflang="${other}"]`);await p.waitForFunction(o=>document.documentElement.lang==o,other);await p.goto(at);
  for(const u of await p.$$eval('.card a',a=>a.map(x=>x.href)))no((await p.request.get(u)).ok(),'dead link '+u);
- await p.locator('.card .pic').first().scrollIntoViewIfNeeded();const box=await p.locator('.card .pic').first().boundingBox();await Promise.all([p.waitForNavigation(),p.mouse.click(box.x+20,box.y+20)]);await p.waitForLoadState();no(new URL(p.url()).pathname.split('/').length>(l=='en'?2:3),'card does not open its kit');
+ const goes=await p.$eval('.card .btn',a=>a.href);await p.locator('.card .pic').first().scrollIntoViewIfNeeded();const box=await p.locator('.card .pic').first().boundingBox();await Promise.all([p.waitForNavigation(),p.mouse.click(box.x+20,box.y+20)]);await p.waitForLoadState();no(p.url().split('#')[0]==goes,'card does not open its kit');
  console.log(l,w,bad.length?bad.join('; '):'ok');await c.close()})));
 await b.close();server.close()})()
