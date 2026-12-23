@@ -1,6 +1,6 @@
 # IPN Starter Kits
 
-Short, free guides for NGOs from India Partner Network. Each kit teaches one topic in about 15 minutes. This repository holds the website at `starterkit.indiapartnernetwork.org`.
+Short, free guides for NGOs from India Partner Network. Each kit covers the basics and suggests options to explore further. This repository holds the website at `starterkit.indiapartnernetwork.org`.
 
 | Folder | What it holds |
 | --- | --- |
