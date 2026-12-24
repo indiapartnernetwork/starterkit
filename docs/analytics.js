@@ -18,6 +18,6 @@ send('[Amplitude] IPN Page Viewed',{page_type:kit?'starter_kit':'starter_kit_lis
 const early=window.kitEvents;window.kitEvents={push:([name,more])=>send(name,more)};early.forEach(window.kitEvents.push);
 document.addEventListener('click',e=>{const a=e.target.closest?.('a[href]');if(!a)return;
  if(a.id=='tool')send('Starter Kit App Opened',{app_url:a.href});
- else if(a.closest('#p-help'))send('Starter Kit Directory Opened',{link_type:a.id=='directory'?'directory_button':a.closest('.orgs')?'organisation':'consultant'})});
+ else if(a.closest('#p-help')&&!a.closest('#ask'))send('Starter Kit Directory Opened',{link_type:a.id=='directory'?'directory_button':a.closest('.orgs')?'organisation':'consultant'})});
 addEventListener('pagehide',()=>{amplitude.setTransport('beacon');amplitude.flush()});
 })();

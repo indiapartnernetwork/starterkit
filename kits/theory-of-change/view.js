@@ -5,6 +5,12 @@ const mins=s=>Math.max(1,Math.round(s/60));
 const ext='target="_blank" rel="noopener"';
 // A kit with no "apply" (or any other part) in its content simply has no such tab.
 const partsOf=T=>['overview','learn','assess','apply','help'].filter(k=>k=='overview'||T[k]);
+// The question box in Get Help. Every answer is in the HTML, so the box needs no internet and works as a plain list without scripts. A language with no "ask" in its content has no box.
+function askBox(T){
+ const A=T.help.ask,more=r=>r=='apply'?T.apply?`<p>${A.try.replace('{app}',`<a href="#apply">${T.apply.name}</a>`)}</p>`:'':r?`<p><a href="#learn" data-ref="${r}">${A.more}${T.article.find(a=>a[0]==r)[1]}</a></p>`:'';
+ return `<div class="ask" id="ask"><h3 class="grp">${A.h}</h3><div class="card"><p class="small">${A.p}</p><form><input type="text" aria-label="${A.label}" placeholder="${A.hint}" maxlength="200" autocomplete="off" enterkeyhint="search"><button class="btn">${A.go}</button></form>
+<p class="said" role="status"></p><div class="hit" tabindex="-1"></div><p class="lbl">${A.every}</p><div class="qs">${A.q.map(([id,q,a,r])=>`<details data-q="${id}" name="ask"><summary>${q}</summary><p>${a}</p>${r.split(' ').map(more).join('')}</details>`).join('')}</div><button class="all" type="button"></button></div></div>`;
+}
 function view(T,o){
  const parts=partsOf(T);
  const fill=s=>s.replace('{v}',mins(o.seconds)).replace('{n}',T.help.more.length);
@@ -29,9 +35,9 @@ ${next('learn')}</div></section>
 ${T.apply?`<section id="p-apply">${band(T.apply)}<div class="w body">
 <div class="card tool"><div><h3>${T.apply.name}</h3><p class="small">${T.apply.by}</p><p>${T.apply.d}</p><ul>${T.apply.facts.map(f=>`<li>${f}</li>`).join('')}</ul><a class="btn" id="tool" href="${T.apply.url}" ${ext}>${T.apply.open}</a></div><div class="shot">${svg(640,360,videoArt[3]({...T.kinds},T.video.art))}</div></div>${next('apply')}</div></section>`:''}
 
-<section id="p-help">${band(T.help)}<div class="w body">
-<h3 class="grp">${T.help.people[0]}</h3><div class="cards">${T.help.people[1].map(p=>`<div class="card"><h4>${p[0]}</h4><p class="role">${p[1]}</p><p>${p[2]}</p><a class="btn q" href="${esc(p[3])}" ${ext}>${p[4]}</a></div>`).join('')}</div>
+<section id="p-help">${band(T.help)}<div class="w body${T.help.ask?' asks':''}">
+${T.help.ask?`${askBox(T)}<div class="who">`:''}<h3 class="grp">${T.help.people[0]}</h3><div class="cards">${T.help.people[1].map(p=>`<div class="card"><h4>${p[0]}</h4><p class="role">${p[1]}</p><p>${p[2]}</p><a class="btn q" href="${esc(p[3])}" ${ext}>${p[4]}</a></div>`).join('')}</div>
 <h3 class="grp">${T.help.orgs[0]}</h3><div class="orgs">${T.help.orgs[1].map(([k,n,d])=>`<a class="card" href="https://www.indiapartnernetwork.org/wp/directory/?hp_listing=${k}" ${ext}><span class="logo"><img src="${o.LOGOS[k]}" alt=""></span><b>${n}</b><span>${d}</span></a>`).join('')}</div>
-<a class="btn" id="directory" href="${esc(T.help.orgs[3])}" ${ext}>${T.help.orgs[2]}</a></div></section>
+<a class="btn" id="directory" href="${esc(T.help.orgs[3])}" ${ext}>${T.help.orgs[2]}</a>${T.help.ask?'</div>':''}</div></section>
 </main>`;
 }

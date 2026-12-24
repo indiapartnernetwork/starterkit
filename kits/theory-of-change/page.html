@@ -54,6 +54,14 @@ article{max-width:800px}details{background:#fff;border-radius:10px;box-shadow:va
 .grp{margin:32px 0 14px}.body>.grp:first-child{margin-top:0}.cards{display:grid;grid-template-columns:1fr 1fr;gap:20px}.cards .card{display:flex;flex-direction:column;align-items:flex-start}.orgs{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:24px}.orgs .card{text-decoration:none;line-height:1.45;transition:box-shadow .2s}.orgs .card:hover{box-shadow:0 15px 40px rgba(0,0,0,.1)}.orgs b{display:block;font-weight:600;color:var(--navy);margin-bottom:4px}.orgs .card:hover b{text-decoration:underline}.orgs .card>span{color:var(--soft);font-size:15px}
 .logo{display:grid;place-items:center;grid-template-rows:100%;height:88px;margin-bottom:14px}.logo img{display:block;width:86%;height:100%;object-fit:contain}
 h4{margin:0;font-size:20px;line-height:1.35;font-weight:600;color:var(--navy)}.card .role{color:var(--soft);margin-bottom:12px}.card p{line-height:1.55;margin-bottom:20px}.cards .btn{margin-top:auto}
+/* Get Help with a question box: the box at the top right, people and organisations in smaller cards on its left. */
+.asks{display:grid;grid-template-columns:1fr 390px;gap:32px;align-items:start}.ask{grid-column:2;grid-row:1}.who{grid-column:1;grid-row:1}:is(.ask,.who) .grp:first-child{margin-top:0}
+.who .cards{gap:16px}.who .card{padding:18px 20px}.who h4{font-size:18px}.who .role{font-size:15px;margin-bottom:8px}.who .card p{font-size:15px;line-height:1.5;margin-bottom:14px}.who .card .role{margin-bottom:8px}.who .card .btn{min-height:44px;padding:8px 18px;font-size:15px}.who .orgs{grid-template-columns:1fr 1fr;gap:16px}.who .logo{height:64px;margin-bottom:10px}
+.ask .small{line-height:1.5;margin-bottom:14px}.ask form{display:flex;gap:8px}.ask input{flex:1;min-height:48px;padding:8px 12px;border:1px solid #8a8a8a;border-radius:4px;background:#fff;font-size:16px}.ask form .btn{padding-inline:18px}
+.said{margin:0;line-height:1.5}.said:not(:empty){margin-top:16px}.said b{display:block;font-weight:600}.ask .lbl{margin:20px 0 4px;font-size:15px;font-weight:600;color:var(--soft)}
+.ask details{box-shadow:none;border-radius:0;padding:0;margin:0;border-top:1px solid var(--line)}.ask summary{font-size:16px;font-weight:500;line-height:1.45;padding:12px 0}.ask details p{font-size:16px;line-height:1.55;margin-bottom:10px}.ask details[open]{padding-bottom:6px}
+.ask summary{list-style-position:outside;margin-inline-start:18px}.hit{outline:0;scroll-margin:90px 0 20px}.hit details{margin-top:16px;border:0;border-radius:8px;background:var(--wash);padding-inline:16px}.hit summary{font-weight:600}
+.all{border:0;border-top:1px solid var(--line);background:none;width:100%;text-align:start;padding:12px 0 0;min-height:44px;color:var(--navy);font-size:15px;font-weight:500;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .prog{height:6px;background:var(--line);border-radius:3px;max-width:680px;margin:0 0 12px}.prog i{display:block;height:100%;background:var(--or);border-radius:3px;transition:width .3s}
 table{border-collapse:collapse;width:100%;margin:8px 0 24px;font-size:16px;line-height:1.5}
 th,td{text-align:start;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--line)}th{color:var(--soft);font-weight:500}td:first-child{font-weight:600;color:var(--navy)}
@@ -75,12 +83,13 @@ fieldset{border:0;padding:0;margin:0;max-width:680px}legend{font-weight:600;colo
 [hidden]{display:none!important}
 /* The finished text is in the HTML. Until the script is ready, show only the first section; with no script at all, show everything. */
 .js main:not(.on)>section:not(#p-overview){display:none}
-html:not(.js) :is(.tabs,.bar,.big,.lang,.hint){display:none}
+html:not(.js) :is(.tabs,.bar,.big,.lang,.hint,.ask form,.all){display:none}
 summary h3{display:inline;font:inherit;color:inherit}
 blockquote{margin:0 0 1em;padding-inline-start:18px;border-inline-start:3px solid var(--or)}blockquote p{margin:0 0 4px}
 .src+.src{margin-top:8px}.nojs{font-size:15px}
+@media(max-width:960px){.asks{display:block}.ask{margin-bottom:32px}}
 @media(max-width:820px){.h0{display:none}.h1{display:flex}header .w:first-child{padding-bottom:14px!important}header .w+.w{padding-bottom:10px!important}.orgs{grid-template-columns:1fr 1fr}.tool{grid-template-columns:1fr}.shot{order:-1}}
-@media(max-width:620px){.cards{grid-template-columns:1fr}nav .w{gap:4px;padding-inline:8px}nav a{flex:1 1 auto;padding:8px 3px;font-size:15px}header .w{gap:8px;padding-block:16px 24px}header img{width:104px;height:40px}.kit{font-size:17px;margin-inline-start:0;padding:6px 0 6px 9px}.lang{flex:none}.what{position:static}.what button{padding:12px 5px}.tip{inset-inline:20px;width:auto;top:calc(100% - 14px)}.lang{padding:0}.lang .i{display:none}.lang select{padding-inline:8px 2px}.logo{height:72px}.orgs{gap:12px}.orgs .card{padding:16px}#directory{width:100%}.band{padding-block:20px 26px}.tool{padding:20px;gap:20px}.chain{grid-template-columns:1fr;gap:10px;margin-top:32px}.chain li{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;padding:0}.chain svg{width:96px;margin:0;grid-row:1}.chain li:not(:last-child)::before{left:48px;right:auto;top:calc(100% - 8px);height:26px;border:0;border-left:2px dashed #9fb6ca}.chain li:last-child b{display:block;box-shadow:none}
+@media(max-width:620px){.ask .card{padding:20px 18px}.who .orgs{gap:12px}.who .orgs .card{padding:14px}.cards{grid-template-columns:1fr}nav .w{gap:4px;padding-inline:8px}nav a{flex:1 1 auto;padding:8px 3px;font-size:15px}header .w{gap:8px;padding-block:16px 24px}header img{width:104px;height:40px}.kit{font-size:17px;margin-inline-start:0;padding:6px 0 6px 9px}.lang{flex:none}.what{position:static}.what button{padding:12px 5px}.tip{inset-inline:20px;width:auto;top:calc(100% - 14px)}.lang{padding:0}.lang .i{display:none}.lang select{padding-inline:8px 2px}.logo{height:72px}.orgs{gap:12px}.orgs .card{padding:16px}#directory{width:100%}.band{padding-block:20px 26px}.tool{padding:20px;gap:20px}.chain{grid-template-columns:1fr;gap:10px;margin-top:32px}.chain li{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;padding:0}.chain svg{width:96px;margin:0;grid-row:1}.chain li:not(:last-child)::before{left:48px;right:auto;top:calc(100% - 8px);height:26px;border:0;border-left:2px dashed #9fb6ca}.chain li:last-child b{display:block;box-shadow:none}
  .more li{grid-template-columns:1fr;gap:0}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:24px}.tabs button{flex-direction:column;gap:2px;padding:9px 2px;border-radius:14px;font-size:15px;line-height:1.35}.tabs span{font-size:12px}.body{padding-block:24px 44px}details,.more{padding-inline:18px}.bar{flex-wrap:wrap}.bar input{order:-1;flex-basis:100%}
  table thead{display:none}table tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}table td{display:block;border:0;padding:0}table td:nth-child(2){color:var(--soft)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -123,7 +132,7 @@ function draw(){
  parts=partsOf(T);
  if(S.lang!=drawn){$('#app').innerHTML=view(T,{lang:S.lang,names:NAMES,seconds:L.v.d,LOGO,LOGOS,home:HOME,updated:UPDATED});drawn=S.lang;document.documentElement.lang=S.lang;document.title=T.seo.title}
  $('#main').classList.add('on');
- show(page);setTab(S.tab);media();quiz();wire();
+ show(page);setTab(S.tab);media();quiz();if(T.help.ask)questions(T.help.ask);wire();
 }
 function show(k){page=parts.includes(k)?k:'overview';parts.forEach(p=>$('#p-'+p).hidden=p!=page);
  $$('.hint').forEach(h=>h.hidden=!!S.seen); // the pointer to the tabs goes once someone has used them
@@ -163,6 +172,46 @@ function quiz(focus){
  }
  if(focus)$('#res').focus({preventScroll:true});
  $$('[data-ref]').forEach(a=>a.onclick=()=>{setTab('read');$$('article details').forEach(d=>d.open=d.id=='a-'+a.dataset.ref);setTimeout(()=>$('#a-'+a.dataset.ref).scrollIntoView(),50)});
+}
+// Finds the closest question by the words two questions share. Rare words count for more, and small spelling mistakes are forgiven, including dots left out of Hindi letters. Returns [score, id] pairs, best first, or null when nothing useful was typed.
+// How close a match must be: to answer straight away, and to offer as a guess. A clear lead over the second best also counts as sure.
+const MAYBE=.35,sure=r=>r[0][0]>=.6||r[0][0]>=.5&&r[0][0]-(r[1]?.[0]||0)>=.2;
+function finder(A){
+ const words=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u093c'’]/g,'').replace(/\u0901/g,'\u0902').match(/[\p{L}\p{M}\p{N}&]+/gu)||[];
+ const near=(a,b)=>{ // edit distance, counting two swapped letters as one mistake
+  const d=[...Array(a.length+1)].map((_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;
+  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]!=b[j-1]));if(i>1&&j>1&&a[i-1]==b[j-2]&&a[i-2]==b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}
+  return d[a.length][b.length]};
+ const like=(a,b)=>{if(a==b)return 1;const n=Math.max(a.length,b.length),m=Math.min(a.length,b.length);let p=0;while(p<m&&a[p]==b[p])p++;
+  if(p>=4&&n-p<=1||p>=5&&n-p<=3)return .9;return a[0]==b[0]&&m>=5&&n-m<=2&&near(a,b)<=(m>=8?2:1)?.8:0};
+ const topics=A.topic.split('|'),names=[...new Set(words(A.topic))].filter(w=>w.length>4),filler=new Set(words(A.filler));let named;
+ const keys=s=>{let t=' '+words(s).map(w=>names.find(n=>like(w,n))||w).join(' ')+' ';named=false;for(const x of topics)while(t.includes(` ${x} `)){t=t.replace(` ${x} `,' ');named=true}
+  return[...new Set(t.split(' ').filter(w=>w&&!filler.has(w)))]};
+ const all=A.q.map(([id,q,a,,,also])=>{const asks=[q,...also.split('|')].map(keys).filter(k=>k.length);return{id,asks,main:[...new Set(asks.flat())],rest:keys(a)}});
+ const known=[...new Set(all.flatMap(x=>x.main))],weight=Object.fromEntries(known.map(w=>[w,Math.log(1+all.length/all.filter(x=>x.main.includes(w)).length)])),rare=Math.log(1+all.length);
+ const best=(w,list)=>list.reduce((m,x)=>Math.max(m,like(w,x)),0);
+ return s=>{const k=keys(s);if(!k.length)return named?[[1,A.q[0][0]]]:null;
+  const W=k.map(w=>weight[w]??Math.min(rare,...known.filter(x=>like(w,x)).map(x=>weight[x]))),sum=a=>a.reduce((x,y)=>x+y,0),total=sum(W);
+  return all.map(x=>{const cover=sum(k.map((w,i)=>W[i]*Math.max(best(w,x.main),best(w,x.rest)*.4)))/total;
+   const same=Math.max(...x.asks.map(p=>2*sum(k.map((w,i)=>W[i]*best(w,p)))/(total+sum(p.map(w=>weight[w])))));
+   return[(cover+same)/2,x.id]}).sort((a,b)=>b[0]-a[0])};
+}
+function questions(A){
+ const box=$('#ask'),list=$('.qs',box),hit=$('.hit',box),said=$('.said',box),lbl=$('.lbl',box),all=$('.all',box),field=$('input',box),find=finder(A),items=Object.fromEntries($$('details',box).map(d=>[d.dataset.q,d]));
+ let few,name,open;
+ // Shows an answer if there is one, then a few questions under a label. "See all" shows the rest.
+ const put=(label,ids,answer)=>{few=ids;name=label;open=0;for(const id in items){items[id].open=id==answer;items[id].hidden=false;list.append(items[id])}hit.replaceChildren(...answer?[items[answer]]:[]);fill()};
+ const fill=()=>{const rest=[...few,...A.q.map(q=>q[0]).filter(id=>!few.includes(id))].map(id=>items[id]).filter(d=>d.parentNode!=hit);(open?A.q.map(q=>items[q[0]]).filter(d=>d.parentNode!=hit):rest).forEach(d=>{list.append(d);d.hidden=!open&&!few.includes(d.dataset.q)});
+  lbl.textContent=open?A.every:name;all.textContent=open?A.less:A.all.replace('{n}',A.q.length);all.setAttribute('aria-expanded',!!open)};
+ const say=x=>{said.innerHTML=x?`<b>${x[0]}</b> ${x[1]}`:''};
+ all.onclick=()=>{open=!open;fill()};
+ Object.values(items).forEach(d=>d.ontoggle=()=>d.open&&Object.values(items).forEach(o=>o!=d&&(o.open=false)));
+ $('form',box).onsubmit=e=>{e.preventDefault();if(!field.value.trim())return field.focus();
+  const r=find(field.value),top=r?.[0][0]||0;
+  if(r&&sure(r)){const id=r[0][1];say();put(A.next,A.q.find(q=>q[0]==id)[4].split(' '),id);hit.focus({preventScroll:true});hit.scrollIntoView({block:'nearest'})}
+  else if(top>=MAYBE){say(A.unsure);put(A.near,r.filter(x=>x[0]>=MAYBE*.8).slice(0,3).map(x=>x[1]));field.blur()}
+  else{say(A.none);put(A.first,A.start);field.blur()}};
+ put(A.first,A.start);
 }
 function wire(){
  $$('[data-tab]').forEach((b,i,all)=>{const pick=k=>{const was=S.tab;setTab(k);if(S.tab!=was)tell('Format Opened',{format:S.tab})};b.onclick=()=>pick(b.dataset.tab);b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=all[(i+d+all.length)%all.length];pick(n.dataset.tab);n.focus()}}});
