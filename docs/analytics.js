@@ -3,7 +3,7 @@
 ;
 /* analytics.js */
 // What the live Starter Kit site tells IPN's Amplitude project. build-site.cjs joins this to Amplitude's own code and saves both as docs/analytics.js.
-// The settings match www.indiapartnernetwork.org, so one visitor is recognised on both sites. Never send quiz answers or scores, and do not add Session Replay, which would record them.
+// The settings match www.indiapartnernetwork.org, so one visitor is recognised on both sites. Never send quiz answers, scores or what people type in the question box, and do not add Session Replay, which would record them.
 (()=>{
 const kit=document.currentScript.dataset.kit,about={...kit&&{kit},language:document.documentElement.lang};
 const send=(name,more)=>amplitude.track(name,{...about,...more});

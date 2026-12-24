@@ -389,7 +389,9 @@ const mediaURL=k=>{const id=S.lang+'-'+k;if(!urls[id]){const b=atob($('#m-'+id).
 let vid;
 // Reports what people do, never their answers. Only the live site listens: see the analytics folder.
 const tell=(name,more)=>window.kitEvents?.push(['Starter Kit '+name,more]);
-const tellSection=()=>tell('Section Opened',{section:page,...page=='learn'&&{format:S.tab}});
+const tellSection=()=>tell('Section Opened',{section:page,...page=='learn'&&{format:S.tab},...page=='help'&&{help_tab:helpName()}});
+const helpName=()=>S.help=='orgs'?'organisations':S.help;
+const pickHelp=k=>{const was=S.help;setHelp(k);if(S.help!=was)tell('Help Tab Opened',{help_tab:helpName()})};
 
 let drawn=document.documentElement.lang; // the build has already written this language into the page
 function draw(){
@@ -477,10 +479,11 @@ function questions(A){
  const fill=()=>{const rest=[...few,...A.q.map(q=>q[0]).filter(id=>!few.includes(id))].map(id=>items[id]).filter(d=>d.parentNode!=hit);(open?A.q.map(q=>items[q[0]]).filter(d=>d.parentNode!=hit):rest).forEach(d=>{list.append(d);d.hidden=!open&&!few.includes(d.dataset.q)});
   lbl.textContent=open?A.every:name;all.textContent=open?A.less:A.all.replace('{n}',A.q.length);all.setAttribute('aria-expanded',!!open)};
  const go=k=>`<button type="button" data-go="${k}">${T.help[k][0]}</button>`;
- const say=x=>{said.innerHTML=x?`<b>${x[0]}</b> ${x[1].replace('{people}',go('people')).replace('{orgs}',go('orgs'))}`:'';$$('[data-go]',said).forEach(b=>b.onclick=()=>{setHelp(b.dataset.go);$('#tab-'+b.dataset.go).focus()})};
+ const say=x=>{said.innerHTML=x?`<b>${x[0]}</b> ${x[1].replace('{people}',go('people')).replace('{orgs}',go('orgs'))}`:'';$$('[data-go]',said).forEach(b=>b.onclick=()=>{pickHelp(b.dataset.go);$('#tab-'+b.dataset.go).focus()})};
  all.onclick=()=>{open=!open;fill()};
  Object.values(items).forEach(d=>d.ontoggle=()=>d.open&&Object.values(items).forEach(o=>o!=d&&(o.open=false)));
  $('form',box).onsubmit=e=>{e.preventDefault();if(!field.value.trim())return field.focus();
+  tell('Question Asked'); // only that the box was used, never the words or the answer
   const r=find(field.value),top=r?.[0][0]||0;
   if(r&&sure(r)){const id=r[0][1];say();put(A.next,A.q.find(q=>q[0]==id)[4].split(' '),id);hit.focus({preventScroll:true});hit.scrollIntoView({block:'nearest'})}
   else if(top>=MAYBE){say(A.unsure);put(A.near,r.filter(x=>x[0]>=MAYBE*.8).slice(0,3).map(x=>x[1]));field.blur()}
@@ -489,7 +492,7 @@ function questions(A){
 }
 function wire(){
  const tabs=(key,pick)=>$$(`[data-${key}]`).forEach((b,i,all)=>{b.onclick=()=>pick(b.dataset[key]);b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=all[(i+d+all.length)%all.length];pick(n.dataset[key]);n.focus()}}});
- tabs('tab',k=>{const was=S.tab;setTab(k);if(S.tab!=was)tell('Format Opened',{format:S.tab})});tabs('help',setHelp);
+ tabs('tab',k=>{const was=S.tab;setTab(k);if(S.tab!=was)tell('Format Opened',{format:S.tab})});tabs('help',pickHelp);
  // Sections open and close on their own. The button opens them all, or closes them all once every one is open.
  const lessons=$$('article details'),fold=$('#fold'),allOpen=()=>lessons.every(d=>d.open),label=()=>{const open=allOpen();if(fold.getAttribute('aria-expanded')!=''+open){fold.setAttribute('aria-expanded',open);fold.innerHTML=foldLabel(T,open)}};
  fold.onclick=()=>{const open=!allOpen();lessons.forEach(d=>d.open=open);label()};lessons.forEach(d=>d.ontoggle=label);
