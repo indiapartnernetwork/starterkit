@@ -11,7 +11,8 @@ ex:{note:'The example used in this kit is Naya Dhaga, a made-up NGO that teaches
 kinds:{problem:'Problem',activities:'Activities',outputs:'Outputs',outcomes:'Outcomes',impact:'Impact',assumptions:'Assumptions'},
 hero:[['activities','Teach sewing, meet local shops'],['outputs','200 women trained, 15 shops signed up'],['outcomes','Women get regular orders'],['impact','Women earn a steady income of their own']],
 learn:{h:'Learn the basics',p:'Read the article, watch the short video, and explore further using the links shared.',
- tabs:{read:['Read','5 min'],watch:['Watch','{v} min'],more:['More','{n} links']}},
+ tabs:{read:['Read','5 min'],watch:['Watch','{v} min'],more:['More','{n} links']},
+ fold:['Expand all','Collapse all']},
 article:[
  ['why','Why it is worth the effort',[
   ['p','Naya Dhaga trained 200 women in tailoring last year. The team was proud, and rightly so. Then a visitor asked, “What changed for them?” Nobody knew. When they checked, most of the women could sew well but had no customers.'],
@@ -139,7 +140,8 @@ ex:{note:'इस किट का उदाहरण: नया धागा, �
 kinds:{problem:'समस्या',activities:'गतिविधियाँ',outputs:'आउटपुट',outcomes:'आउटकम',impact:'इम्पैक्ट',assumptions:'मान्यताएँ'},
 hero:[['activities','सिलाई सिखाना, दुकानों से मिलना'],['outputs','200 महिलाएँ प्रशिक्षित, 15 दुकानें जुड़ीं'],['outcomes','महिलाओं को नियमित ऑर्डर मिलते हैं'],['impact','महिलाओं की अपनी नियमित कमाई होती है']],
 learn:{h:'बुनियादी बातें सीखें',p:'लेख पढ़ें, छोटा वीडियो देखें, और दिए गए लिंक से और जानें।',
- tabs:{read:['पढ़ें','5 मिनट'],watch:['देखें','{v} मिनट'],more:['और','{n} लिंक']}},
+ tabs:{read:['पढ़ें','5 मिनट'],watch:['देखें','{v} मिनट'],more:['और','{n} लिंक']},
+ fold:['सभी खोलें','सभी बंद करें']},
 article:[
  ['why','यह मेहनत क्यों ज़रूरी है',[
   ['p','नया धागा ने पिछले साल 200 महिलाओं को सिलाई सिखाई। टीम को गर्व था, और होना भी चाहिए था। फिर एक मेहमान ने पूछा, “उनके जीवन में क्या बदला?” किसी के पास जवाब नहीं था। पता करने पर मालूम हुआ कि ज़्यादातर महिलाएँ अच्छी सिलाई करती थीं, पर उनके पास ग्राहक नहीं थे।'],

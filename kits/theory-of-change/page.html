@@ -46,7 +46,7 @@ main{min-height:70vh;outline:0}
 .tabs button{display:flex;align-items:center;gap:8px;background:#fff;color:var(--navy);border:1px solid var(--navy);border-radius:25px;padding:8px 18px;min-height:46px;cursor:pointer;white-space:nowrap;transition:background .2s}
 .tabs b{font-weight:500}.tabs span{font-size:14px;color:var(--soft)}.tabs button:hover{background:var(--tint)}
 .tabs [aria-selected=true]{background:var(--navy);color:#fff}.tabs [aria-selected=true]:hover{background:var(--navy)}.tabs [aria-selected=true] span{color:var(--tint)}
-article{max-width:800px}details{background:#fff;border-radius:10px;box-shadow:var(--shadow);padding-inline:24px;margin-bottom:10px}summary{cursor:pointer;padding:15px 0;font-weight:600;color:var(--navy);font-size:18px;scroll-margin-top:120px}article details{scroll-margin-top:110px}article details>:last-child{margin-bottom:0}details[open]{padding-bottom:20px}
+article,.foldbar{max-width:800px}.foldbar{display:flex;justify-content:flex-end;margin:-16px 0 6px}.fold{display:flex;align-items:center;gap:6px;border:0;border-radius:4px;background:none;color:var(--navy);padding:8px 10px;min-height:44px;font-size:16px;font-weight:500;cursor:pointer}.fold:hover{text-decoration:underline;text-underline-offset:3px}.fold .i{width:18px;height:18px}details{background:#fff;border-radius:10px;box-shadow:var(--shadow);padding-inline:24px;margin-bottom:10px}summary{cursor:pointer;padding:15px 0;font-weight:600;color:var(--navy);font-size:18px;scroll-margin-top:120px}article details{scroll-margin-top:110px}article details>:last-child{margin-bottom:0}details[open]{padding-bottom:20px}
 .src{max-width:760px;margin:20px 0 0}.lead{max-width:38em;margin-top:8px}
 .next{margin:36px 0 0;font-weight:500}
 .card{border-radius:10px;box-shadow:var(--shadow);padding:24px;background:#fff}
@@ -82,7 +82,7 @@ fieldset{border:0;padding:0;margin:0;max-width:680px}legend{font-weight:600;colo
 [hidden]{display:none!important}
 /* The finished text is in the HTML. Until the script is ready, show only the first section; with no script at all, show everything. */
 .js main:not(.on)>section:not(#p-overview){display:none}
-html:not(.js) :is(.tabs,.bar,.big,.lang,.hint,.ask form,.all){display:none}
+html:not(.js) :is(.tabs,.bar,.big,.lang,.hint,.ask form,.all,.foldbar){display:none}
 summary h3{display:inline;font:inherit;color:inherit}
 blockquote{margin:0 0 1em;padding-inline-start:18px;border-inline-start:3px solid var(--or)}blockquote p{margin:0 0 4px}
 .src+.src{margin-top:8px}.nojs{font-size:15px}
@@ -92,7 +92,7 @@ blockquote{margin:0 0 1em;padding-inline-start:18px;border-inline-start:3px soli
  table thead{display:none}table tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}table td{display:block;border:0;padding:0}table td:nth-child(2){color:var(--soft)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media(max-width:400px){header img{width:94px;height:36px}}@media(max-width:400px){.band:not(.hero) h2{font-size:24px}}@media(max-width:350px){.tabs.three{gap:5px}.tabs.three button{padding-inline:2px;font-size:13.5px}.kit a{white-space:normal;width:min-content;font-size:15px;line-height:1.2}}
-@media print{header,nav,.next,.tabs,.bar,.big{display:none!important}}
+@media print{header,nav,.next,.tabs,.bar,.big,.foldbar{display:none!important}}
 </style>
 <!--ANALYTICS-->
 </head>
@@ -176,7 +176,7 @@ function quiz(focus){
   if(d)$('#nq').onclick=()=>{S.q++;save();quiz(1);if(S.q==n)tell('Quiz Finished')};
  }
  if(focus)$('#res').focus({preventScroll:true});
- $$('[data-ref]').forEach(a=>a.onclick=()=>{setTab('read');$$('article details').forEach(d=>d.open=d.id=='a-'+a.dataset.ref);setTimeout(()=>$('#a-'+a.dataset.ref).scrollIntoView(),50)});
+ $$('[data-ref]').forEach(a=>a.onclick=()=>{setTab('read');$('#a-'+a.dataset.ref).open=true;setTimeout(()=>$('#a-'+a.dataset.ref).scrollIntoView(),50)});
 }
 // Finds the closest question by the words two questions share. Rare words count for more, and small spelling mistakes are forgiven, including dots left out of Hindi letters. Returns [score, id] pairs, best first, or null when nothing useful was typed.
 // How close a match must be: to answer straight away, and to offer as a guess. A clear lead over the second best also counts as sure.
@@ -222,7 +222,9 @@ function questions(A){
 function wire(){
  const tabs=(key,pick)=>$$(`[data-${key}]`).forEach((b,i,all)=>{b.onclick=()=>pick(b.dataset[key]);b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=all[(i+d+all.length)%all.length];pick(n.dataset[key]);n.focus()}}});
  tabs('tab',k=>{const was=S.tab;setTab(k);if(S.tab!=was)tell('Format Opened',{format:S.tab})});tabs('help',setHelp);
- $$('article details').forEach(d=>d.ontoggle=()=>{if(d.open){$$('article details').forEach(o=>o!=d&&(o.open=false))}}); // older browsers ignore name="article"
+ // Sections open and close on their own. The button opens them all, or closes them all once every one is open.
+ const lessons=$$('article details'),fold=$('#fold'),allOpen=()=>lessons.every(d=>d.open),label=()=>{const open=allOpen();if(fold.getAttribute('aria-expanded')!=''+open){fold.setAttribute('aria-expanded',open);fold.innerHTML=foldLabel(T,open)}};
+ fold.onclick=()=>{const open=!allOpen();lessons.forEach(d=>d.open=open);label()};lessons.forEach(d=>d.ontoggle=label);
  const what=$('.what'),tip=on=>what.classList.toggle('on',on),q=what.firstChild;let was; // the question mark opens on hover, focus or tap, and closes on Escape, a second tap or a tap elsewhere
  what.onpointerenter=e=>e.pointerType=='mouse'&&tip(true);what.onpointerleave=e=>e.pointerType=='mouse'&&tip(false);q.onpointerdown=()=>was=what.classList.contains('on');
  q.onfocus=()=>tip(true);q.onblur=()=>tip(false);q.onclick=e=>tip(!(was&&e.pointerType=='touch'));
