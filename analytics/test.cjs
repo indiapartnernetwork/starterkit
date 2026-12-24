@@ -14,7 +14,7 @@ const open=async({blocked,host=LIVE,width=1200}={})=>{const c=await b.newContext
 const settle=async(p,sent)=>{for(let n=-1,i=0;i<20&&(n!=sent.length||!n);i++){n=sent.length;await p.waitForTimeout(1300)}};
 const TYPED='Zzqxv wplkj';
 const walk=async(p,T)=>{ // everything a visitor can do that is counted
- await p.click('a[href="#learn"].btn');await p.click('#tab-watch');await p.click('#vbig');await p.waitForTimeout(400);await p.click('#vplay');await p.click('#vplay');await p.waitForTimeout(200);await p.click('#vplay');
+ await p.click('a[href="#learn"].btn');await p.click('#tab-watch');await p.click('#vbig');await p.waitForTimeout(400);if(await p.$('#vplay')){await p.click('#vplay');await p.click('#vplay');await p.waitForTimeout(200);await p.click('#vplay')}
  await p.click('nav a[href="#assess"]');for(const q of T.assess.q){await p.click(`[data-o="${q[2]}"]`);await p.click('#nq')}
  if(T.apply){await p.click('nav a[href="#apply"]');if(await p.$('a#tool'))await p.click('a#tool')}
  await p.click('nav a[href="#help"]');await p.click('.cards a');await p.click('#tab-orgs');await p.click('.orgs a');await p.click('#pane-orgs .directory');
@@ -30,7 +30,7 @@ await Promise.all(kits.flatMap(k=>{const all=require(path.resolve('kits',k,'cont
  no(sent.some(e=>e.event_type=='session_start'),'no session');const said=JSON.stringify(sent);no(!T.assess.q.some(q=>[q[0],...q[1]].some(s=>!T.seo.title.includes(s)&&said.includes(JSON.stringify(s).slice(1,-1)))),'quiz text was sent');
  no(!sent.some(e=>/score|answer/i.test(JSON.stringify(e.event_properties))),'quiz result was sent');
  const jar=(await c.cookies()).filter(x=>x.name.startsWith('AMP_'));no(jar.length&&jar.every(x=>x.domain=='.indiapartnernetwork.org'),'cookies are not shared with IPN: '+jar.map(x=>x.name+x.domain));
- no(other.every(u=>/^https:\/\/([\w.-]+\.)?(indiapartnernetwork\.org|github\.io|lovable\.app|linkedin\.com)\//.test(u)),'also asked for '+other);report(`${k} ${l}`,bad);await c.close()})}));
+ no(other.every(u=>/^https:\/\/([\w.-]+\.)?(indiapartnernetwork\.org|github\.io|lovable\.app|linkedin\.com|youtube-nocookie\.com)\//.test(u)),'also asked for '+other);report(`${k} ${l}`,bad);await c.close()})}));
 for(const l of ['','hi/']){const {c,p,sent,bad}=await open();await p.goto(LIVE+l);await settle(p,sent);const v=sent.find(e=>/IPN Page/.test(e.event_type));if(v?.event_properties.page_type!='starter_kit_list')bad.push('no page view');report('front page '+(l||'en'),bad);await c.close()}
 // Blocked, offline, saved or on another address, the kit must behave the same and send nothing.
 const T=require(path.resolve('kits',kits[0],'content.cjs')).en;

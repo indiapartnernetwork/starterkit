@@ -86,6 +86,7 @@ article li{margin-bottom:12px;padding-inline-start:4px}article li b{font-weight:
 .btn:hover{background:#0a3a67}.btn.q{background:#fff;color:var(--navy)}.btn.q:hover{background:var(--tint)}.btn.on{background:#fff;color:var(--navy);border-color:#fff;box-shadow:0 4px 4px rgba(0,0,0,.25)}.btn.on:hover{background:var(--wash)}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .stage{position:relative;max-width:860px}.stage svg{display:block;width:100%;border-radius:10px}
+.stage :is(img,iframe){display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;border-radius:10px}.js .words{position:absolute;width:1px;height:1px;min-height:0;margin:0;overflow:hidden;clip-path:inset(50%)}
 .r{opacity:0;transition:opacity .5s}.r.show{opacity:1}
 .big{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;border:0;background:var(--or);cursor:pointer;display:grid;place-items:center}
 .big svg{width:34px;margin-left:6px;border-radius:0}
@@ -99,7 +100,7 @@ fieldset{border:0;padding:0;margin:0;max-width:680px}legend{font-weight:600;colo
 [hidden]{display:none!important}
 /* The finished text is in the HTML. Until the script is ready, show only the first section; with no script at all, show everything. */
 .js main:not(.on)>section:not(#p-overview){display:none}
-html:not(.js) :is(.tabs,.bar,.big,.lang,.hint,.ask form,.all,.foldbar){display:none}
+html:not(.js) :is(.tabs,.bar,button.big,.lang,.hint,.ask form,.all,.foldbar){display:none}
 summary h3{display:inline;font:inherit;color:inherit}
 blockquote{margin:0 0 1em;padding-inline-start:18px;border-inline-start:3px solid var(--or)}blockquote p{margin:0 0 4px}
 .src+.src{margin-top:8px}.nojs{font-size:15px}
@@ -293,8 +294,8 @@ function askBox(T){
 // The tabs in Get Help, in order. The question box comes last, and only where the content has one.
 const helpTabs=T=>[['people',T.help.people[0]],['orgs',T.help.orgs[0]],...T.help.ask?[['ask',T.help.ask.h]]:[]];
 function view(T,o){
- const parts=partsOf(T);
- const fill=s=>s.replace('{v}',mins(o.seconds)).replace('{n}',T.help.more.length);
+ const parts=partsOf(T),film=o.film&&T.video.film;
+ const fill=s=>s.replace('{v}',mins(film?film.seconds:o.seconds)).replace('{n}',T.help.more.length);
  const next=k=>{const n=parts[parts.indexOf(k)+1];return n?`<p class="next"><a href="#${n}">${T.nextTab}${T.parts[n]} →</a></p>`:''};
  const hint=(i,d)=>`<span class="hint h${i}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${T.hint[i].replace('{n}',parts.length)}</span>`;
  const band=x=>`<div class="band"><div class="w"><p class="eye">${T.topic}</p><h2>${x.h}</h2><p>${x.p}</p></div></div>`;
@@ -308,7 +309,7 @@ function view(T,o){
 <section id="p-learn">${band(T.learn)}<div class="w body">
 <div class="tabs" role="tablist">${Object.keys(T.learn.tabs).map(k=>`<button role="tab" id="tab-${k}" aria-controls="pane-${k}" data-tab="${k}">${ico(k)}<b>${T.learn.tabs[k][0]}</b><span>${fill(T.learn.tabs[k][1])}</span></button>`).join('')}</div>
 <div id="pane-read" role="tabpanel" aria-labelledby="tab-read"><div class="foldbar"><button class="fold" id="fold" type="button" aria-expanded="false">${foldLabel(T,false)}</button></div><article>${T.article.map(([id,h,b])=>`<details id="a-${id}"><summary><h3>${h}</h3></summary>`+b.map(([k,v,by])=>k=='p'?`<p>${v}</p>`:k=='quote'?`<blockquote><p>${v}</p><cite class="small">${by}</cite></blockquote>`:k=='table'?`<table><thead><tr>${v[0].map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${v.slice(1).map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`:`<${k}>${v.map(([a,c])=>`<li><b>${a}</b> ${c}</li>`).join('')}</${k}>`).join('')+'</details>').join('')}</article><p class="small src"><b>${T.sources[0]}.</b> ${T.sources[1]}</p><p class="small src">${T.review.who?`${T.review.by} ${T.review.who} · `:''}${T.review.updated} <time datetime="${o.updated}">${new Date(o.updated).toLocaleDateString(o.lang+'-IN',{month:'long',year:'numeric',timeZone:'UTC'})}</time></p></div>
-<div id="pane-watch" role="tabpanel" aria-labelledby="tab-watch"><div class="stage"><div id="scene"></div><button class="big" id="vbig" aria-label="${T.video.play}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1L18 10L3 19Z" fill="${C.ink}"/></svg></button></div><p class="cap" id="cap">${T.video.scenes.flat().join(' ')}</p><div class="bar"><button class="btn" id="vplay">${T.video.btn[0]}</button><input type="range" id="vseek" min="0" max="${o.seconds}" step="0.1" value="0" aria-label="${T.video.seek}"><span id="vtime"></span></div></div>
+<div id="pane-watch" role="tabpanel" aria-labelledby="tab-watch">${film?`<div class="stage"><img src="${o.film}" width="1280" height="720" alt=""><a class="big" id="vbig" href="https://www.youtube.com/watch?v=${film.id}" ${ext} aria-label="${T.video.play}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1L18 10L3 19Z" fill="${C.ink}"/></svg></a></div><p class="cap words">${film.words}</p>`:`<div class="stage"><div id="scene"></div><button class="big" id="vbig" aria-label="${T.video.play}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1L18 10L3 19Z" fill="${C.ink}"/></svg></button></div><p class="cap" id="cap">${T.video.scenes.flat().join(' ')}</p><div class="bar"><button class="btn" id="vplay">${T.video.btn[0]}</button><input type="range" id="vseek" min="0" max="${o.seconds}" step="0.1" value="0" aria-label="${T.video.seek}"><span id="vtime"></span></div>`}</div>
 <div id="pane-more" role="tabpanel" aria-labelledby="tab-more"><ul class="more">${T.help.more.map(m=>`<li><span>${T.help.types[m[0]]}</span><a href="${m[4]}" ${ext}>${m[1]}</a><span>${m[2]} · ${m[3]}</span></li>`).join('')}</ul></div>
 ${next('learn')}</div></section>
 
@@ -418,6 +419,7 @@ function setTab(k){if(!T.learn.tabs[k])k='read';S.tab=k;save();$$('[data-tab]').
 function setHelp(k){const all=$$('[data-help]');if(!all.some(b=>b.dataset.help==k))k='people';S.help=k;save();all.forEach(b=>{const on=b.dataset.help==k;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$('#pane-'+b.dataset.help).hidden=!on})}
 
 function media(){
+ if(PAGES&&T.video.film)return film(T.video.film);
  let scene=-1;const flat=T.video.scenes.flatMap((s,i)=>s.map((x,j)=>[i,j,x]));
  const at=(ts,t)=>ts.findIndex((_,i)=>t<(ts[i+1]?.[0]??1e9));
  const see=t=>{const[i,j,x]=flat[at(L.v.t,t)];
@@ -433,6 +435,15 @@ function media(){
   m.to=t=>{if(wait(()=>m.to(t)))return on(t);ready();const f=()=>{m.currentTime=t};m.readyState?f():m.addEventListener('loadedmetadata',f,{once:true});on(t)};
   $(btn).onclick=m.go;$(seek).oninput=e=>m.to(+e.target.value);return m};
  vid=rig('v',see,'#vplay','#vseek',p=>{$('#vbig').hidden=!!p||vid.currentTime>0&&!vid.ended});$('#vbig').onclick=vid.go;see(0);
+}
+
+// A film on YouTube. Nothing is asked of YouTube until someone presses play. Leaving the tab closes the player, so that the music stops. A saved copy cannot hold the player, so there the button opens YouTube.
+function film(f){
+ const stage=$('#pane-watch .stage'),still=stage.innerHTML;let told;
+ const ready=()=>$('#vbig').onclick=e=>{if(location.protocol=='file:'||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();
+  stage.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${f.id}?autoplay=1&rel=0&playsinline=1" title="${f.title}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;$('iframe',stage).focus();
+  if(!told){told=1;tell('Video Played')}};
+ vid={pause(){if($('iframe',stage)){stage.innerHTML=still;ready()}}};ready();
 }
 
 function quiz(focus){

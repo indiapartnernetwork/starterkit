@@ -69,6 +69,7 @@ article li{margin-bottom:12px;padding-inline-start:4px}article li b{font-weight:
 .btn:hover{background:#0a3a67}.btn.q{background:#fff;color:var(--navy)}.btn.q:hover{background:var(--tint)}.btn.on{background:#fff;color:var(--navy);border-color:#fff;box-shadow:0 4px 4px rgba(0,0,0,.25)}.btn.on:hover{background:var(--wash)}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .stage{position:relative;max-width:860px}.stage svg{display:block;width:100%;border-radius:10px}
+.stage :is(img,iframe){display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;border-radius:10px}.js .words{position:absolute;width:1px;height:1px;min-height:0;margin:0;overflow:hidden;clip-path:inset(50%)}
 .r{opacity:0;transition:opacity .5s}.r.show{opacity:1}
 .big{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;border:0;background:var(--or);cursor:pointer;display:grid;place-items:center}
 .big svg{width:34px;margin-left:6px;border-radius:0}
@@ -82,7 +83,7 @@ fieldset{border:0;padding:0;margin:0;max-width:680px}legend{font-weight:600;colo
 [hidden]{display:none!important}
 /* The finished text is in the HTML. Until the script is ready, show only the first section; with no script at all, show everything. */
 .js main:not(.on)>section:not(#p-overview){display:none}
-html:not(.js) :is(.tabs,.bar,.big,.lang,.hint,.ask form,.all,.foldbar){display:none}
+html:not(.js) :is(.tabs,.bar,button.big,.lang,.hint,.ask form,.all,.foldbar){display:none}
 summary h3{display:inline;font:inherit;color:inherit}
 blockquote{margin:0 0 1em;padding-inline-start:18px;border-inline-start:3px solid var(--or)}blockquote p{margin:0 0 4px}
 .src+.src{margin-top:8px}.nojs{font-size:15px}
@@ -150,6 +151,7 @@ function setTab(k){if(!T.learn.tabs[k])k='read';S.tab=k;save();$$('[data-tab]').
 function setHelp(k){const all=$$('[data-help]');if(!all.some(b=>b.dataset.help==k))k='people';S.help=k;save();all.forEach(b=>{const on=b.dataset.help==k;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$('#pane-'+b.dataset.help).hidden=!on})}
 
 function media(){
+ if(PAGES&&T.video.film)return film(T.video.film);
  let scene=-1;const flat=T.video.scenes.flatMap((s,i)=>s.map((x,j)=>[i,j,x]));
  const at=(ts,t)=>ts.findIndex((_,i)=>t<(ts[i+1]?.[0]??1e9));
  const see=t=>{const[i,j,x]=flat[at(L.v.t,t)];
@@ -165,6 +167,15 @@ function media(){
   m.to=t=>{if(wait(()=>m.to(t)))return on(t);ready();const f=()=>{m.currentTime=t};m.readyState?f():m.addEventListener('loadedmetadata',f,{once:true});on(t)};
   $(btn).onclick=m.go;$(seek).oninput=e=>m.to(+e.target.value);return m};
  vid=rig('v',see,'#vplay','#vseek',p=>{$('#vbig').hidden=!!p||vid.currentTime>0&&!vid.ended});$('#vbig').onclick=vid.go;see(0);
+}
+
+// A film on YouTube. Nothing is asked of YouTube until someone presses play. Leaving the tab closes the player, so that the music stops. A saved copy cannot hold the player, so there the button opens YouTube.
+function film(f){
+ const stage=$('#pane-watch .stage'),still=stage.innerHTML;let told;
+ const ready=()=>$('#vbig').onclick=e=>{if(location.protocol=='file:'||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();
+  stage.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${f.id}?autoplay=1&rel=0&playsinline=1" title="${f.title}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;$('iframe',stage).focus();
+  if(!told){told=1;tell('Video Played')}};
+ vid={pause(){if($('iframe',stage)){stage.innerHTML=still;ready()}}};ready();
 }
 
 function quiz(focus){
