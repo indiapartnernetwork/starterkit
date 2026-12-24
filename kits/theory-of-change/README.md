@@ -21,7 +21,7 @@ If anything still needs doing, the build lists it at the end. Do not publish unt
 | `narrate.py` | Records the video narration for one language. The top of the file says what to install. |
 | `make-video.cjs` | Saves the video as an MP4: `node make-video.cjs en` (needs Playwright and ffmpeg). |
 
-The "Ask a question" box in Get Help is the `ask` block under `help`. It is not AI: it compares what people type with about 20 questions written in advance and shows the closest answer, so it works offline. Each question carries other ways people ask the same thing. When a real question gets no answer or the wrong one, add its wording there. `filler` lists the words to ignore. Leave `ask` out and Get Help keeps its older layout without the box.
+The "Ask a question" box in Get Help is the `ask` block under `help`. It is not AI: it compares what people type with about 20 questions written in advance and shows the closest answer, so it works offline. Each question carries other ways people ask the same thing. When a real question gets no answer or the wrong one, add its wording there. `filler` lists the words to ignore. Get Help has a tab each for People, Organisations and the box, in that order. Leave `ask` out and it has the first two only.
 
 ## Putting it online
 

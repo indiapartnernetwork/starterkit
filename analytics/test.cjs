@@ -16,7 +16,7 @@ const walk=async(p,T)=>{ // everything a visitor can do that is counted
  await p.click('a[href="#learn"].btn');await p.click('#tab-watch');await p.click('#vbig');await p.waitForTimeout(400);await p.click('#vplay');await p.click('#vplay');await p.waitForTimeout(200);await p.click('#vplay');
  await p.click('nav a[href="#assess"]');for(const q of T.assess.q){await p.click(`[data-o="${q[2]}"]`);await p.click('#nq')}
  if(T.apply){await p.click('nav a[href="#apply"]');if(await p.$('a#tool'))await p.click('a#tool')}
- await p.click('nav a[href="#help"]');await p.click('.cards a');await p.click('.orgs a');await p.click('#directory')};
+ await p.click('nav a[href="#help"]');await p.click('.cards a');await p.click('#tab-orgs');await p.click('.orgs a');await p.click('#pane-orgs .directory')};
 await Promise.all(kits.flatMap(k=>{const all=require(path.resolve('kits',k,'content.cjs')),kit=require(path.resolve('kits',k,'kit.json'));return Object.entries(kit.languages).map(async([l,dir])=>{
  const {c,p,sent,other,bad}=await open(),T=all[l],no=(x,m)=>x||bad.push(m);await p.goto(LIVE+k+'/'+dir);await walk(p,T);await settle(p,sent);
  const ours=sent.filter(e=>/^Starter Kit|IPN Page/.test(e.event_type)),got=ours.map(e=>e.event_type.replace('Starter Kit ','')+[' '+(e.event_properties.section||e.event_properties.format||e.event_properties.link_type||'')].join('').trimEnd());

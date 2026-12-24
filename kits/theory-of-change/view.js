@@ -1,6 +1,6 @@
 // The page's HTML, for one language. The build writes it into each file; the combined file also uses it to switch language.
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
-const ico=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${{globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12H21M12 3C7 8 7 16 12 21C17 16 17 8 12 3"/>',read:'<path d="M12 6C9 4 6 4 3 5V19C6 18 9 18 12 20C15 18 18 18 21 19V5C18 4 15 4 12 6V20"/>',watch:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9L15 12L10 15Z"/>',more:'<path d="M10 14L20 4M14 4H20V10M18 14V20H4V6H10"/>'}[k]}</svg>`;
+const ico=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${{globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12H21M12 3C7 8 7 16 12 21C17 16 17 8 12 3"/>',read:'<path d="M12 6C9 4 6 4 3 5V19C6 18 9 18 12 20C15 18 18 18 21 19V5C18 4 15 4 12 6V20"/>',watch:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9L15 12L10 15Z"/>',people:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20C2.5 16 5.5 14 9 14C12.5 14 15.5 16 15.5 20M16 4.8A3.5 3.5 0 0 1 16 11.2M18 14.6C20.2 15.4 21.5 17.3 21.5 20"/>',orgs:'<path d="M4 21V4H14V21M14 9H20V21M2 21H22M8 8H10M8 12H10M8 16H10M17 13V13.01M17 17V17.01"/>',ask:'<path d="M4 4H20V16H12L7 20V16H4Z"/><path d="M9.8 8.2C10 6.2 14 6.3 14 8.4C14 9.8 12 9.8 12 11.2M12 13.3V13.31"/>',more:'<path d="M10 14L20 4M14 4H20V10M18 14V20H4V6H10"/>'}[k]}</svg>`;
 const mins=s=>Math.max(1,Math.round(s/60));
 const ext='target="_blank" rel="noopener"';
 // A kit with no "apply" (or any other part) in its content simply has no such tab.
@@ -8,15 +8,18 @@ const partsOf=T=>['overview','learn','assess','apply','help'].filter(k=>k=='over
 // The question box in Get Help. Every answer is in the HTML, so the box needs no internet and works as a plain list without scripts. A language with no "ask" in its content has no box.
 function askBox(T){
  const A=T.help.ask,more=r=>r=='apply'?T.apply?`<p>${A.try.replace('{app}',`<a href="#apply">${T.apply.name}</a>`)}</p>`:'':r?`<p><a href="#learn" data-ref="${r}">${A.more}${T.article.find(a=>a[0]==r)[1]}</a></p>`:'';
- return `<div class="ask" id="ask"><h3 class="grp">${A.h}</h3><div class="card"><p class="small">${A.p}</p><form><input type="text" aria-label="${A.label}" placeholder="${A.hint}" maxlength="200" autocomplete="off" enterkeyhint="search"><button class="btn">${A.go}</button></form>
-<p class="said" role="status"></p><div class="hit" tabindex="-1"></div><p class="lbl">${A.every}</p><div class="qs">${A.q.map(([id,q,a,r])=>`<details data-q="${id}" name="ask"><summary>${q}</summary><p>${a}</p>${r.split(' ').map(more).join('')}</details>`).join('')}</div><button class="all" type="button"></button></div></div>`;
+ return `<div class="card ask" id="ask"><p class="small">${A.p}</p><form><input type="text" aria-label="${A.label}" placeholder="${A.hint}" maxlength="200" autocomplete="off" enterkeyhint="search"><button class="btn">${A.go}</button></form>
+<p class="said" role="status"></p><div class="hit" tabindex="-1"></div><p class="lbl">${A.every}</p><div class="qs">${A.q.map(([id,q,a,r])=>`<details data-q="${id}" name="ask"><summary>${q}</summary><p>${a}</p>${r.split(' ').map(more).join('')}</details>`).join('')}</div><button class="all" type="button"></button></div>`;
 }
+// The tabs in Get Help, in order. The question box comes last, and only where the content has one.
+const helpTabs=T=>[['people',T.help.people[0]],['orgs',T.help.orgs[0]],...T.help.ask?[['ask',T.help.ask.h]]:[]];
 function view(T,o){
  const parts=partsOf(T);
  const fill=s=>s.replace('{v}',mins(o.seconds)).replace('{n}',T.help.more.length);
  const next=k=>{const n=parts[parts.indexOf(k)+1];return n?`<p class="next"><a href="#${n}">${T.nextTab}${T.parts[n]} →</a></p>`:''};
  const hint=(i,d)=>`<span class="hint h${i}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${T.hint[i].replace('{n}',parts.length)}</span>`;
  const band=x=>`<div class="band"><div class="w"><p class="eye">${T.topic}</p><h2>${x.h}</h2><p>${x.p}</p></div></div>`;
+ const directory=url=>`<a class="btn directory" href="${esc(url)}" ${ext}>${T.help.orgs[2]}</a>`; // people[2] and orgs[3] hold the link for each tab
  return `<a class="skip" href="#main">${T.skip}</a>
 <header><div class="w"><a href="https://www.indiapartnernetwork.org/" ${ext}><img src="${o.LOGO}" width="125" height="48" alt="India Partner Network"></a><div class="kit"><a href="${o.home[o.lang]}" ${o.pages?'':ext}>${T.kit}</a><span class="what"><button type="button" aria-label="${T.about[0]}" aria-describedby="about"><span>?</span></button><span class="tip" id="about" role="tooltip">${T.about[1]}</span></span></div><label class="lang">${ico('globe')}<select id="lang" aria-label="${T.langLabel}">${Object.keys(o.names).map(k=>`<option value="${k}" lang="${k}" ${k==o.lang?'selected':''}>${o.names[k]}</option>`).join('')}</select></label>${o.pages?`<noscript>${Object.keys(o.names).filter(k=>k!=o.lang).map(k=>`<a href="${o.pages[k]}" lang="${k}" hreflang="${k}">${o.names[k]}</a>`).join(' ')}</noscript>`:''}</div><div class="w">${hint(1,'M12 4V20M6 14L12 20L18 14')}</div></header>
 <nav aria-label="${T.title}"><div class="w">${parts.map(k=>`<a href="#${k}">${T.parts[k]}</a>`).join('')}${hint(0,'M20 12H4M10 6L4 12L10 18')}</div></nav>
@@ -35,9 +38,10 @@ ${next('learn')}</div></section>
 ${T.apply?`<section id="p-apply">${band(T.apply)}<div class="w body">
 <div class="card tool"><div><h3>${T.apply.name}</h3><p class="small">${T.apply.by}</p><p>${T.apply.d}</p><ul>${T.apply.facts.map(f=>`<li>${f}</li>`).join('')}</ul><a class="btn" id="tool" href="${T.apply.url}" ${ext}>${T.apply.open}</a></div><div class="shot">${svg(640,360,videoArt[3]({...T.kinds},T.video.art))}</div></div>${next('apply')}</div></section>`:''}
 
-<section id="p-help">${band(T.help)}<div class="w body${T.help.ask?' asks':''}">
-${T.help.ask?`${askBox(T)}<div class="who">`:''}<h3 class="grp">${T.help.people[0]}</h3><div class="cards">${T.help.people[1].map(p=>`<div class="card"><h4>${p[0]}</h4><p class="role">${p[1]}</p><p>${p[2]}</p><a class="btn q" href="${esc(p[3])}" ${ext}>${p[4]}</a></div>`).join('')}</div>
-<h3 class="grp">${T.help.orgs[0]}</h3><div class="orgs">${T.help.orgs[1].map(([k,n,d])=>`<a class="card" href="https://www.indiapartnernetwork.org/wp/directory/?hp_listing=${k}" ${ext}><span class="logo"><img src="${o.LOGOS[k]}" alt=""></span><b>${n}</b><span>${d}</span></a>`).join('')}</div>
-<a class="btn" id="directory" href="${esc(T.help.orgs[3])}" ${ext}>${T.help.orgs[2]}</a>${T.help.ask?'</div>':''}</div></section>
+<section id="p-help">${band(T.help)}<div class="w body">
+<div class="tabs three" role="tablist">${helpTabs(T).map(([k,h])=>`<button role="tab" id="tab-${k}" aria-controls="pane-${k}" data-help="${k}">${ico(k)}<b>${h}</b></button>`).join('')}</div>
+<div id="pane-people" role="tabpanel" aria-labelledby="tab-people"><h3 class="grp">${T.help.people[0]}</h3><div class="cards">${T.help.people[1].map(p=>`<div class="card"><h4>${p[0]}</h4><p class="role">${p[1]}</p><p>${p[2]}</p><a class="btn q" href="${esc(p[3])}" ${ext}>${p[4]}</a></div>`).join('')}</div>${directory(T.help.people[2]||T.help.orgs[3])}</div>
+<div id="pane-orgs" role="tabpanel" aria-labelledby="tab-orgs"><h3 class="grp">${T.help.orgs[0]}</h3><div class="orgs">${T.help.orgs[1].map(([k,n,d])=>`<a class="card" href="https://www.indiapartnernetwork.org/wp/directory/?hp_listing=${k}" ${ext}><span class="logo"><img src="${o.LOGOS[k]}" alt=""></span><b>${n}</b><span>${d}</span></a>`).join('')}</div>${directory(T.help.orgs[3])}</div>
+${T.help.ask?`<div id="pane-ask" role="tabpanel" aria-labelledby="tab-ask"><h3 class="grp">${T.help.ask.h}</h3>${askBox(T)}</div>`:''}</div></section>
 </main>`;
 }

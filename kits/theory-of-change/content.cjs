@@ -10,7 +10,7 @@ skip:'Skip to content', langLabel:'Language', doneMark:'done',
 ex:{note:'The example used in this kit is Naya Dhaga, a made-up NGO that teaches women to sew.'},
 kinds:{problem:'Problem',activities:'Activities',outputs:'Outputs',outcomes:'Outcomes',impact:'Impact',assumptions:'Assumptions'},
 hero:[['activities','Teach sewing, meet local shops'],['outputs','200 women trained, 15 shops signed up'],['outcomes','Women get regular orders'],['impact','Women earn a steady income of their own']],
-learn:{h:'Learn the basics',p:'Read the article or watch the short video. Both explain the same idea.',
+learn:{h:'Learn the basics',p:'Read the article, watch the short video, and explore further using the links shared.',
  tabs:{read:['Read','5 min'],watch:['Watch','{v} min'],more:['More','{n} links']}},
 article:[
  ['why','Why it is worth the effort',[
@@ -70,7 +70,7 @@ help:{h:'Get help',p:'Get expert help from independent consultants and organizat
   label:'Your question',hint:'Type your question here',go:'Ask',first:'People often ask',next:'Related questions',near:'Closest questions',every:'All questions',all:'See all {n} questions',less:'Show fewer',more:'Read more: ',
   try:'Ready to make yours? Use the {app}.',
   unsure:['Did you mean one of these?','If not, try asking in other words.'],
-  none:['There is no answer to that here yet.','Try asking in other words, or contact one of the people or organisations on this page.'],
+  none:['There is no answer to that here yet.','Try asking in other words, or find someone to contact under {people} or {orgs}.'],
   start:['start','outcomes','logframe','example'],
   topic:'theory of change|theories of change|theory change|toc|tocs|theory|theories',
   filler:'a an the is are was were be been am do does did doing i we us our ours my me you your it its this that these those they them their there to of in on at for from with by as and or if so just please tell explain know want wanted like can could should would will shall may might must need needs have has had get give what which how hi hello about any some into up ok okay thanks also really very actually exactly dont mean means meaning define definition understand pls dear sir madam where people thing ngo ngos nonprofit nonprofits organisation organization',
@@ -98,7 +98,7 @@ help:{h:'Get help',p:'Get expert help from independent consultants and organizat
    ['tool','Is there a free tool or template I can use?','Yes. IPN’s Theory of Change Builder is free and needs no sign-up. You fill in each part and draw arrows between them, and it points out gaps as you go. You can save your work as PDF, Word or PowerPoint. It works in English and Hindi.','apply','start look example','tool|template|templates|software|app|website|builder|free|download|format to fill|worksheet|online|ai|chatgpt|excel|powerpoint|word file|pdf|canva|blank form|make it online']]},
  people:['People',[
   ['Raghunandan Hegde','Independent consultant','Has led impact, monitoring and technology teams at small and large nonprofits. Works in English, Hindi, Kannada, Tamil and Telugu.','https://www.indiapartnernetwork.org/wp/directory/?hp_listing=raghunandan-hegde','See profile on IPN'],
-  ['Rahul Shah','Independent consultant','Has 15+ years of experience with grassroots NGOs, international nonprofits and consulting firms. Helps NGOs with strategy, impact and institution building.','https://www.indiapartnernetwork.org/wp/directory/?hp_listing=rahul-shah','See profile on IPN']]],
+  ['Rahul Shah','Independent consultant','Has 15+ years of experience with grassroots NGOs, international nonprofits and consulting firms. Helps NGOs with strategy, impact and institution building.','https://www.indiapartnernetwork.org/wp/directory/?hp_listing=rahul-shah','See profile on IPN']],'https://www.indiapartnernetwork.org/wp/directory/?_sort=&s=&post_type=hp_listing&_category=90&services%5B%5D=138'],
  orgs:['Organisations',[
   ['populi','Populi','Data and evidence systems for better decisions'],
   ['4th-wheel-social-impact','4th Wheel Social Impact','Evaluation, impact assessment and theory of change'],
@@ -113,7 +113,7 @@ help:{h:'Get help',p:'Get expert help from independent consultants and organizat
   ['g','Theory of change in ten steps','NPC','English, 28 pages','https://www.thinknpc.org/resource-hub/ten-steps/'],
   ['g','Theory of Change: A Guide for Small and Diaspora NGOs','INTRAC','English, PDF','https://intrac.org/wpcms/wp-content/uploads/2016/09/Theory-of-change_A-Guide-for-Small-and-Diaspora-NGOs-1.pdf'],
   ['t','IPN Monitoring & Evaluation assessment','India Partner Network','See where your organisation stands','https://www.indiapartnernetwork.org/assessment/assessment-detail/e8c830b0-7e75-4e5c-94cc-3f2e9a556554?backBtnRoute=toAssessmentList']]},
-assess:{h:'Check your understanding',p:'Seven short questions about a different programme: an NGO that wants fewer children to fall ill at school, and runs handwashing sessions.',
+assess:{h:'Check your understanding',p:'Seven short questions about a different NGO, which runs handwashing sessions so that fewer children fall ill.',
  q:[
   ['“Children wash their hands with soap before the midday meal.” What is this?',['An activity','An output','An outcome'],2,'It is a change in what children do, so it is an outcome.','parts'],
   ['“3,000 children attended a handwashing session.” What is this?',['An output','An outcome','The impact'],0,'It counts what the NGO delivered. It does not tell us whether anything changed for the children.','parts'],
@@ -138,7 +138,7 @@ skip:'सीधे सामग्री पर जाएँ', langLabel:'भा
 ex:{note:'इस किट का उदाहरण: नया धागा, एक काल्पनिक संस्था जो महिलाओं को सिलाई सिखाती है।'},
 kinds:{problem:'समस्या',activities:'गतिविधियाँ',outputs:'आउटपुट',outcomes:'आउटकम',impact:'इम्पैक्ट',assumptions:'मान्यताएँ'},
 hero:[['activities','सिलाई सिखाना, दुकानों से मिलना'],['outputs','200 महिलाएँ प्रशिक्षित, 15 दुकानें जुड़ीं'],['outcomes','महिलाओं को नियमित ऑर्डर मिलते हैं'],['impact','महिलाओं की अपनी नियमित कमाई होती है']],
-learn:{h:'बुनियादी बातें सीखें',p:'लेख पढ़ें या छोटा वीडियो देखें। दोनों में एक ही बात समझाई गई है।',
+learn:{h:'बुनियादी बातें सीखें',p:'लेख पढ़ें, छोटा वीडियो देखें, और दिए गए लिंक से और जानें।',
  tabs:{read:['पढ़ें','5 मिनट'],watch:['देखें','{v} मिनट'],more:['और','{n} लिंक']}},
 article:[
  ['why','यह मेहनत क्यों ज़रूरी है',[
@@ -198,7 +198,7 @@ help:{h:'मदद लें',p:'स्वतंत्र सलाहकार�
   label:'आपका सवाल',hint:'अपना सवाल यहाँ लिखें',go:'पूछें',first:'लोग अक्सर पूछते हैं',next:'इससे जुड़े सवाल',near:'मिलते-जुलते सवाल',every:'सभी सवाल',all:'सभी {n} सवाल देखें',less:'कम दिखाएँ',more:'और पढ़ें: ',
   try:'अपनी थ्योरी ऑफ चेंज बनाने के लिए तैयार हैं? {app} इस्तेमाल करें।',
   unsure:['क्या आप इनमें से कुछ पूछ रहे हैं?','अगर नहीं, तो दूसरे शब्दों में पूछकर देखें।'],
-  none:['इसका जवाब यहाँ अभी नहीं है।','दूसरे शब्दों में पूछकर देखें, या इस पेज पर दिए गए किसी व्यक्ति या संस्था से संपर्क करें।'],
+  none:['इसका जवाब यहाँ अभी नहीं है।','दूसरे शब्दों में पूछकर देखें, या {people} या {orgs} टैब में किसी से संपर्क करें।'],
   start:['start','outcomes','logframe','example'],
   topic:'थ्योरी ऑफ चेंज|थ्योरी ऑफ चेन्ज|थ्योरी आफ चेंज|थियोरी ऑफ चेंज|बदलाव का सिद्धांत|परिवर्तन का सिद्धांत|परिवर्तन सिद्धांत|टीओसी|थ्योरी|थियोरी|theory of change|theories of change|theory change|toc|theory',
   filler:'क्या है हैं हो हूँ हूं था थी थे का के की को में से पर ने और या भी ही तो यह ये वह वे इस इसे इसका इसकी इसके इसको इसमें इससे उस उसे उसका उसकी उसके हम हमें हमको हमारा हमारी हमारे मैं मुझे मेरा मेरी मेरे आप आपका अपना अपनी अपने कोई कुछ एक होता होती होते होना होगा होगी होंगे कर करें करे करना करते करता करती कैसे कैसा कैसी कौन सा सी से लिए चाहिए चाहते चाहता चाहती सकते सकता सकती सके बारे बताएँ बताएं बताइए बताओ बता दें दीजिए कृपया जी मतलब अर्थ यानी परिभाषा समझाएँ समझाएं समझाइए समझ कहते किसे जाता जाती जाए रहा रही रहे गया गई गए हुआ हुई संस्था संस्थाएँ एनजीओ ठीक कहाँ कहां लोग kya hai hain ho hu ka ke ki ko me mein se par aur ya bhi hi to yeh ye woh wo is ise iska iski iske hum hume hame hamara hamari hamare mai main mujhe mera meri apna apni apne aap ek koi kuch hota hoti hote kar kare karen karna karte kaise kaisa liye chahiye sakte sakta batao bataye bataiye matlab arth samjhao kahte kisko raha rahi rahe a an the are was be do does did i we us our you your it its this that these there of in on at for from with by as and or if so please tell explain know want can could should would will need needs have has get give what which how hello about any mean means meaning define definition ngo',
@@ -226,7 +226,7 @@ help:{h:'मदद लें',p:'स्वतंत्र सलाहकार�
    ['tool','क्या कोई मुफ़्त टूल या टेम्पलेट है?','हाँ। IPN का थ्योरी ऑफ चेंज बिल्डर मुफ़्त है और इसमें साइन-अप की ज़रूरत नहीं। आप हर हिस्सा भरते हैं और उन्हें तीरों से जोड़ते हैं, और टूल साथ-साथ कमियाँ दिखाता है। अपना काम PDF, Word या PowerPoint में सहेज सकते हैं। यह हिन्दी और अंग्रेज़ी में है।','apply','start look example','टूल|टेम्पलेट|टेम्प्लेट|मुफ़्त|फ़्री|बिल्डर|ऐप|सॉफ़्टवेयर|वेबसाइट|ऑनलाइन|डाउनलोड|फ़ॉर्म|भरने का फ़ॉर्मेट|पीडीएफ़|एक्सेल|चैटजीपीटी|muft|free tool|tool|template|free|builder|app|software|online|download|pdf|excel|word file|chatgpt|canva']]},
  people:['लोग',[
   ['Raghunandan Hegde','स्वतंत्र सलाहकार','छोटी और बड़ी संस्थाओं में इम्पैक्ट, मॉनिटरिंग और टेक्नोलॉजी टीमों के नेतृत्व का अनुभव। भाषाएँ: हिन्दी, अंग्रेज़ी, कन्नड़, तमिल और तेलुगु।','https://www.indiapartnernetwork.org/wp/directory/?hp_listing=raghunandan-hegde','IPN पर प्रोफ़ाइल देखें'],
-  ['Rahul Shah','स्वतंत्र सलाहकार','ज़मीनी संस्थाओं, अंतरराष्ट्रीय संस्थाओं और कंसल्टिंग फ़र्मों में 15 से ज़्यादा साल का अनुभव। रणनीति, इम्पैक्ट और संस्था निर्माण में सहयोग।','https://www.indiapartnernetwork.org/wp/directory/?hp_listing=rahul-shah','IPN पर प्रोफ़ाइल देखें']]],
+  ['Rahul Shah','स्वतंत्र सलाहकार','ज़मीनी संस्थाओं, अंतरराष्ट्रीय संस्थाओं और कंसल्टिंग फ़र्मों में 15 से ज़्यादा साल का अनुभव। रणनीति, इम्पैक्ट और संस्था निर्माण में सहयोग।','https://www.indiapartnernetwork.org/wp/directory/?hp_listing=rahul-shah','IPN पर प्रोफ़ाइल देखें']],'https://www.indiapartnernetwork.org/wp/directory/?_sort=&s=&post_type=hp_listing&_category=90&services%5B%5D=138'],
  orgs:['संस्थाएँ',[
   ['populi','Populi','बेहतर फ़ैसलों के लिए डेटा और प्रमाण की व्यवस्था'],
   ['4th-wheel-social-impact','4th Wheel Social Impact','मूल्यांकन, इम्पैक्ट असेसमेंट और थ्योरी ऑफ चेंज'],
@@ -241,7 +241,7 @@ help:{h:'मदद लें',p:'स्वतंत्र सलाहकार�
   ['g','Theory of change in ten steps','NPC','अंग्रेज़ी, 28 पन्ने','https://www.thinknpc.org/resource-hub/ten-steps/'],
   ['g','Theory of Change: A Guide for Small and Diaspora NGOs','INTRAC','अंग्रेज़ी, PDF','https://intrac.org/wpcms/wp-content/uploads/2016/09/Theory-of-change_A-Guide-for-Small-and-Diaspora-NGOs-1.pdf'],
   ['t','IPN मॉनिटरिंग और मूल्यांकन असेसमेंट','India Partner Network','देखें कि आपकी संस्था कहाँ है','https://www.indiapartnernetwork.org/assessment/assessment-detail/e8c830b0-7e75-4e5c-94cc-3f2e9a556554?backBtnRoute=toAssessmentList']]},
-assess:{h:'अपनी समझ परखें',p:'एक दूसरे कार्यक्रम पर सात छोटे सवाल: एक संस्था चाहती है कि स्कूल में कम बच्चे बीमार पड़ें, और इसके लिए हाथ धोने के सत्र चलाती है।',
+assess:{h:'अपनी समझ परखें',p:'एक दूसरी संस्था पर सात छोटे सवाल, जो हाथ धोने के सत्र चलाती है ताकि स्कूल में कम बच्चे बीमार पड़ें।',
  q:[
   ['“बच्चे दोपहर के भोजन से पहले साबुन से हाथ धोते हैं।” यह क्या है?',['गतिविधि','आउटपुट','आउटकम'],2,'यह बच्चों के व्यवहार में बदलाव है, इसलिए आउटकम है।','parts'],
   ['“3,000 बच्चे हाथ धोने के सत्र में आए।” यह क्या है?',['आउटपुट','आउटकम','इम्पैक्ट'],0,'यह बताता है कि संस्था ने कितना काम किया। इससे पता नहीं चलता कि बच्चों के लिए कुछ बदला या नहीं।','parts'],
