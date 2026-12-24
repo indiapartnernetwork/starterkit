@@ -16,7 +16,7 @@ article:[
  ['why','Why it is worth the effort',[
   ['p','Naya Dhaga trained 200 women in tailoring last year. The team was proud, and rightly so. Then a visitor asked, “What changed for them?” Nobody knew. When they checked, most of the women could sew well but had no customers.'],
   ['p','The training had worked. The plan had a gap in it, and nobody had written the plan down in a way that made the gap visible. That is what a theory of change is for.'],
-  ['p','It helps you design better programmes, decide what to measure, and answer funders clearly. If you do not have one yet, you are in good company: about 3 in 10 NGOs that took IPN’s assessments by 2025 did not.']]],
+  ['p','A Theory of Change helps you design better programmes, decide what to measure, and answer funders clearly.']]],
  ['parts','The five parts of a theory of change',[
   ['p','Every theory of change is built from the same few parts. The one people mix up most is outputs and outcomes: an output is something you deliver, and an outcome is something that changes for people.'],
   ['table',[['Part','The question it answers','At Naya Dhaga'],
@@ -49,7 +49,7 @@ article:[
    ['Putting everything in.','If it does not fit on one page, it is hard to use.'],
    ['Writing it for the proposal and forgetting it.','Look at it again at least once a year, and whenever something surprises you in the field.']]]]]
 ],
-sources:['Sources','This article draws on NPC’s guide <a href="https://www.thinknpc.org/resource-hub/ten-steps/" target="_blank" rel="noopener">“Theory of change in ten steps”</a> and INTRAC’s guide for small NGOs, which is linked under “More”. The figure on NGOs without a theory of change is from IPN’s assessments of about 300 NGOs.'],
+sources:['Sources','This article draws on NPC’s guide <a href="https://www.thinknpc.org/resource-hub/ten-steps/" target="_blank" rel="noopener">“Theory of change in ten steps”</a> and INTRAC’s guide for small NGOs, which is linked under “More”.'],
 video:{btn:['Play','Pause'],play:'Play the video',pause:'Pause',seek:'Position in the video',scenes:[
  ['Meera runs a small NGO. This year it taught two hundred women to sew.','Then a visitor asks her one question. What changed for those women?'],
  ['So she goes to meet Farida, who finished the course six months ago.','Farida sews well. But she has no orders, so she earns nothing.','The training worked. The plan had a gap.'],
@@ -144,7 +144,7 @@ article:[
  ['why','यह मेहनत क्यों ज़रूरी है',[
   ['p','नया धागा ने पिछले साल 200 महिलाओं को सिलाई सिखाई। टीम को गर्व था, और होना भी चाहिए था। फिर एक मेहमान ने पूछा, “उनके जीवन में क्या बदला?” किसी के पास जवाब नहीं था। पता करने पर मालूम हुआ कि ज़्यादातर महिलाएँ अच्छी सिलाई करती थीं, पर उनके पास ग्राहक नहीं थे।'],
   ['p','प्रशिक्षण सफल रहा था। कमी योजना में थी, और योजना कभी इस तरह लिखी ही नहीं गई थी कि वह कमी दिख जाए। थ्योरी ऑफ चेंज इसी काम आती है।'],
-  ['p','इससे आप बेहतर कार्यक्रम बना पाते हैं, तय कर पाते हैं कि क्या मापना है, और फंडर को साफ़ जवाब दे पाते हैं। अगर आपके पास यह अभी नहीं है, तो आप अकेले नहीं हैं: 2025 तक IPN के असेसमेंट करने वाली हर 10 में से लगभग 3 संस्थाओं के पास भी नहीं थी।']]],
+  ['p','थ्योरी ऑफ चेंज की मदद से आप बेहतर कार्यक्रम बना पाते हैं, तय कर पाते हैं कि क्या मापना है, और फंडर को साफ़ जवाब दे पाते हैं।']]],
  ['parts','थ्योरी ऑफ चेंज के पाँच हिस्से',[
   ['p','हर थ्योरी ऑफ चेंज इन्हीं कुछ हिस्सों से बनती है। सबसे ज़्यादा उलझन आउटपुट और आउटकम में होती है: आउटपुट वह है जो आप देते हैं, और आउटकम वह है जो लोगों के जीवन में बदलता है।'],
   ['table',[['हिस्सा','यह किस सवाल का जवाब है','नया धागा में'],
@@ -177,7 +177,7 @@ article:[
    ['सब कुछ भर देना।','जो एक पन्ने में न आए, उसे इस्तेमाल करना मुश्किल है।'],
    ['प्रस्ताव के लिए लिखकर भूल जाना।','इसे साल में कम से कम एक बार फिर देखें, और तब भी जब फ़ील्ड में कुछ अनपेक्षित हो।']]]]]
 ],
-sources:['स्रोत','यह लेख NPC की गाइड <a href="https://www.thinknpc.org/resource-hub/ten-steps/" target="_blank" rel="noopener">“Theory of change in ten steps”</a> और छोटी संस्थाओं के लिए INTRAC की गाइड पर आधारित है। INTRAC की गाइड का लिंक “और” टैब में है। थ्योरी ऑफ चेंज न होने का आँकड़ा लगभग 300 संस्थाओं के IPN असेसमेंट से है।'],
+sources:['स्रोत','यह लेख NPC की गाइड <a href="https://www.thinknpc.org/resource-hub/ten-steps/" target="_blank" rel="noopener">“Theory of change in ten steps”</a> और छोटी संस्थाओं के लिए INTRAC की गाइड पर आधारित है। INTRAC की गाइड का लिंक “और” टैब में है।'],
 video:{btn:['चलाएँ','रोकें'],play:'वीडियो चलाएँ',pause:'रोकें',seek:'वीडियो में स्थान',scenes:[
  ['मीरा एक छोटी संस्था चलाती हैं। इस साल संस्था ने दो सौ महिलाओं को सिलाई सिखाई।','फिर एक मेहमान ने उनसे एक सवाल पूछा। उन महिलाओं के जीवन में क्या बदला?'],
  ['इसलिए मीरा फ़रीदा से मिलने गईं, जिन्होंने छह महीने पहले कोर्स पूरा किया था।','फ़रीदा अच्छी सिलाई करती हैं। पर उनके पास ऑर्डर नहीं हैं, इसलिए कमाई भी नहीं है।','प्रशिक्षण सफल रहा। कमी योजना में थी।'],
