@@ -49,7 +49,7 @@ article:[
    ['Putting everything in.','If it does not fit on one page, it is hard to use.'],
    ['Writing it for the proposal and forgetting it.','Look at it again at least once a year, and whenever something surprises you in the field.']]]]]
 ],
-sources:['Sources','This article draws on NPC’s guide “Theory of change in ten steps” and INTRAC’s guide for small NGOs, both linked under “More”. The figure on NGOs without a theory of change is from IPN’s assessments of about 300 NGOs.'],
+sources:['Sources','This article draws on NPC’s guide <a href="https://www.thinknpc.org/resource-hub/ten-steps/" target="_blank" rel="noopener">“Theory of change in ten steps”</a> and INTRAC’s guide for small NGOs, which is linked under “More”. The figure on NGOs without a theory of change is from IPN’s assessments of about 300 NGOs.'],
 video:{btn:['Play','Pause'],play:'Play the video',pause:'Pause',seek:'Position in the video',scenes:[
  ['Meera runs a small NGO. This year it taught two hundred women to sew.','Then a visitor asks her one question. What changed for those women?'],
  ['So she goes to meet Farida, who finished the course six months ago.','Farida sews well. But she has no orders, so she earns nothing.','The training worked. The plan had a gap.'],
@@ -110,7 +110,7 @@ help:{h:'Get help',p:'Get expert help from independent consultants and organizat
   ['v','IDR Explains: What is theory of change?','India Development Review','English','https://idronline.org/video/idr-explains-what-is-theory-of-change/'],
   ['a','When theory of change becomes practice','India Development Review','English','https://idronline.org/article/programme/when-theory-of-change-becomes-practice/'],
   ['a','थ्योरी ऑफ चेंज क्या है और क्यों जरूरी है?','India Development Review','Hindi','https://hindi.idronline.org/article/theory-of-change-kya-hai-aur-kyo-jaruri-hai/'],
-  ['g','Theory of change in ten steps','NPC','English, 28 pages','https://www.thinknpc.org/resource-hub/ten-steps/'],
+  ['a','What is Theory of Change? A Practical Guide for Nonprofits','4th Wheel Social Impact','English','https://www.the4thwheel.com/post/what-is-theory-of-change'],
   ['g','Theory of Change: A Guide for Small and Diaspora NGOs','INTRAC','English, PDF','https://intrac.org/wpcms/wp-content/uploads/2016/09/Theory-of-change_A-Guide-for-Small-and-Diaspora-NGOs-1.pdf'],
   ['t','IPN Monitoring & Evaluation assessment','India Partner Network','See where your organisation stands','https://www.indiapartnernetwork.org/assessment/assessment-detail/e8c830b0-7e75-4e5c-94cc-3f2e9a556554?backBtnRoute=toAssessmentList']]},
 assess:{h:'Check your understanding',p:'Seven short questions about a different NGO, which runs handwashing sessions so that fewer children fall ill.',
@@ -177,7 +177,7 @@ article:[
    ['सब कुछ भर देना।','जो एक पन्ने में न आए, उसे इस्तेमाल करना मुश्किल है।'],
    ['प्रस्ताव के लिए लिखकर भूल जाना।','इसे साल में कम से कम एक बार फिर देखें, और तब भी जब फ़ील्ड में कुछ अनपेक्षित हो।']]]]]
 ],
-sources:['स्रोत','यह लेख NPC की गाइड “Theory of change in ten steps” और छोटी संस्थाओं के लिए INTRAC की गाइड पर आधारित है। दोनों के लिंक “और” टैब में हैं। थ्योरी ऑफ चेंज न होने का आँकड़ा लगभग 300 संस्थाओं के IPN असेसमेंट से है।'],
+sources:['स्रोत','यह लेख NPC की गाइड <a href="https://www.thinknpc.org/resource-hub/ten-steps/" target="_blank" rel="noopener">“Theory of change in ten steps”</a> और छोटी संस्थाओं के लिए INTRAC की गाइड पर आधारित है। INTRAC की गाइड का लिंक “और” टैब में है। थ्योरी ऑफ चेंज न होने का आँकड़ा लगभग 300 संस्थाओं के IPN असेसमेंट से है।'],
 video:{btn:['चलाएँ','रोकें'],play:'वीडियो चलाएँ',pause:'रोकें',seek:'वीडियो में स्थान',scenes:[
  ['मीरा एक छोटी संस्था चलाती हैं। इस साल संस्था ने दो सौ महिलाओं को सिलाई सिखाई।','फिर एक मेहमान ने उनसे एक सवाल पूछा। उन महिलाओं के जीवन में क्या बदला?'],
  ['इसलिए मीरा फ़रीदा से मिलने गईं, जिन्होंने छह महीने पहले कोर्स पूरा किया था।','फ़रीदा अच्छी सिलाई करती हैं। पर उनके पास ऑर्डर नहीं हैं, इसलिए कमाई भी नहीं है।','प्रशिक्षण सफल रहा। कमी योजना में थी।'],
@@ -238,7 +238,7 @@ help:{h:'मदद लें',p:'स्वतंत्र सलाहकार�
   ['v','Understanding Theory of Change','India Partner Network','अंग्रेज़ी, IPN का मुफ़्त लॉगिन ज़रूरी','https://www.indiapartnernetwork.org/wp/resources/understanding-theory-of-change-toc/'],
   ['v','IDR Explains: What is theory of change?','India Development Review','अंग्रेज़ी','https://idronline.org/video/idr-explains-what-is-theory-of-change/'],
   ['a','When theory of change becomes practice','India Development Review','अंग्रेज़ी','https://idronline.org/article/programme/when-theory-of-change-becomes-practice/'],
-  ['g','Theory of change in ten steps','NPC','अंग्रेज़ी, 28 पन्ने','https://www.thinknpc.org/resource-hub/ten-steps/'],
+  ['a','What is Theory of Change? A Practical Guide for Nonprofits','4th Wheel Social Impact','अंग्रेज़ी','https://www.the4thwheel.com/post/what-is-theory-of-change'],
   ['g','Theory of Change: A Guide for Small and Diaspora NGOs','INTRAC','अंग्रेज़ी, PDF','https://intrac.org/wpcms/wp-content/uploads/2016/09/Theory-of-change_A-Guide-for-Small-and-Diaspora-NGOs-1.pdf'],
   ['t','IPN मॉनिटरिंग और मूल्यांकन असेसमेंट','India Partner Network','देखें कि आपकी संस्था कहाँ है','https://www.indiapartnernetwork.org/assessment/assessment-detail/e8c830b0-7e75-4e5c-94cc-3f2e9a556554?backBtnRoute=toAssessmentList']]},
 assess:{h:'अपनी समझ परखें',p:'एक दूसरी संस्था पर सात छोटे सवाल, जो हाथ धोने के सत्र चलाती है ताकि स्कूल में कम बच्चे बीमार पड़ें।',
