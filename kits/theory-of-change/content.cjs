@@ -63,7 +63,7 @@ apply:{h:'Draft your own',p:'Once you know the basics, the quickest way to learn
  name:'Theory of Change Builder',by:'A free tool from India Partner Network',
  d:'Fill in your problem, activities, outputs, outcomes and impact, and draw arrows between them. The tool points out gaps as you go, such as an activity that leads nowhere.',
  facts:['No sign-up needed','Works in English and Hindi','Save as PDF, Word or PowerPoint'],
- open:'Open the builder',url:'https://sattva-consulting.github.io/ipn-toc-builder'},
+ open:'Open the builder',url:'https://toc-builder.indiapartnernetwork.org/'},
 help:{h:'Get help',p:'Get expert help from independent consultants and organizations.',
  // The question box. Each question: id, question, answer, where to go next (a lesson id, "apply" for the app, or both), ids of related questions, and other ways people ask it, split by |.
  ask:{h:'Ask a question',p:'Get a quick answer about theory of change. What you type stays on your device.',
@@ -191,7 +191,7 @@ apply:{h:'अपना मसौदा बनाएँ',p:'बुनियाद
  name:'थ्योरी ऑफ चेंज बिल्डर',by:'India Partner Network का मुफ़्त टूल',
  d:'अपनी समस्या, गतिविधियाँ, आउटपुट, आउटकम और इम्पैक्ट भरें, और उन्हें तीरों से जोड़ें। टूल साथ-साथ कमियाँ दिखाता है, जैसे कोई गतिविधि जो किसी नतीजे तक नहीं पहुँचती।',
  facts:['साइन-अप की ज़रूरत नहीं','हिन्दी और अंग्रेज़ी में','PDF, Word या PowerPoint में सहेजें'],
- open:'बिल्डर खोलें',url:'https://sattva-consulting.github.io/ipn-toc-builder'},
+ open:'बिल्डर खोलें',url:'https://toc-builder.indiapartnernetwork.org/hi/'},
 help:{h:'मदद लें',p:'स्वतंत्र सलाहकारों और संस्थाओं से विशेषज्ञ मदद लें।',
  // सवाल बॉक्स। The same questions as in English, in the same order. The other ways people ask include Hindi typed in English letters, and English words.
  ask:{h:'सवाल पूछें',p:'थ्योरी ऑफ चेंज के बारे में तुरंत जवाब पाएँ। आप जो लिखते हैं, वह आपके डिवाइस पर ही रहता है।',
