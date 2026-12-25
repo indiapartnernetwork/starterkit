@@ -1,9 +1,9 @@
-"""Records the video narration for one language into assets/. Run: python3 narrate.py en path/to/kokoro-multi-lang-v1_0
+"""Records the video narration for one language into assets/. Run: python3 template/narrate.py theory-of-change en path/to/kokoro-multi-lang-v1_0
 Needs: pip install numpy soundfile onnxruntime phonemizer-fork espeakng-loader, plus ffmpeg and node.
 Voice model (not included, about 380 MB): kokoro-multi-lang-v1_0, from the sherpa-onnx tts-models release on GitHub."""
 import sys,json,os,subprocess,numpy as np,soundfile as sf
-lang=sys.argv[1]; d=os.path.abspath(sys.argv[2])+'/'
-os.chdir(os.path.dirname(os.path.abspath(__file__)))
+kit,lang=sys.argv[1:3]; d=os.path.abspath(sys.argv[3])+'/'
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','kits',kit))
 import re,onnxruntime as ort,espeakng_loader
 from phonemizer.backend import EspeakBackend
 from phonemizer.backend.espeak.wrapper import EspeakWrapper
@@ -13,7 +13,7 @@ o=ort.SessionOptions(); o.intra_op_num_threads=2
 S=ort.InferenceSession(d+'model.onnx',o); 
 TK={l.rstrip('\n').rsplit(' ',1)[0]:int(l.rsplit(' ',1)[1]) for l in open(d+'tokens.txt')}
 VO=np.fromfile(d+'voices.bin','float32').reshape(-1,510,256)
-FIX={'NGO':'N G O'}
+FIX={'NGO':'N G O','Titli':'Titly','Aadhaar':'Aadhar','Asha':'Aasha'} # how to say names and short forms; the captions keep the spelling in content.cjs
 def ph(s):
     for a,b in FIX.items(): s=s.replace(a,b)
     s=s.replace('।','.').replace('“','').replace('”','').replace('’',"'")

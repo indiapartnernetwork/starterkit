@@ -16,14 +16,14 @@ function askBox(T){
 // The Summary tab in Learn: the topic in one picture, made of drawings and real text. It runs down the page on phones and across it on computers. "Save as picture" in page.html draws the same parts, so the two shapes are kept here.
 const ARROW='M3 12H40M30 3L41 12L30 21',THREAD='M0 67C70 92 150 104 215 82C290 66 340 88 420 90C520 94 600 92 676 73';
 function summary(T,pics){
- const s=T.learn.summary,pic=(k,w,h)=>`<img class="s-${k}" src="${pics[k]}" width="${w}" height="${h}" alt="">`,arrow=`<svg class="to" viewBox="0 0 44 24" aria-hidden="true"><path d="${ARROW}"/></svg>`;
- return `<div class="card sum" id="sum"><div class="sum-h">${pic('left',82,110)}<div><h3>${T.topic}</h3><svg viewBox="0 0 676 110" preserveAspectRatio="none" aria-hidden="true"><path d="${THREAD}"/></svg></div>${pic('right',105,110)}</div><p class="sum-q">${s.q}</p>
-<ol>${s.steps.map(([k,t],i)=>`<li class="${k}">${pic(k,324,214)}<div class="say"><h4>${T.kinds[k]}</h4><p>${t}</p></div>${i<s.steps.length-1?arrow:''}${k=='outputs'?`<div class="test">${pic('lens',110,88)}<b>${s.test[0]}</b><p>${s.test[1]}</p></div>`:''}</li>`).join('')}</ol><p class="end">${s.end}</p></div><button class="btn q" id="save" type="button">${ico('save')}${s.save}</button>`;
+ const s=T.learn.summary,after=s.after||'outputs',pic=(k,w,h)=>`<img class="s-${k}" src="${pics[k]}" width="${w}" height="${h}" alt="">`,arrow=`<svg class="to" viewBox="0 0 44 24" aria-hidden="true"><path d="${ARROW}"/></svg>`;
+ return `<div class="card sum" id="sum"><div class="sum-h${T.topic.length>18?' long':''}">${pic('left',82,110)}<div><h3>${T.topic}</h3><svg viewBox="0 0 676 110" preserveAspectRatio="none" aria-hidden="true"><path d="${THREAD}"/></svg></div>${pic('right',105,110)}</div><p class="sum-q">${s.q}</p>
+<ol>${s.steps.map(([k,t],i)=>`<li class="step-${k}${k==after?' wide':''}">${pic(k,324,214)}<div class="say"><h4>${T.kinds[k]}</h4><p>${t}</p></div>${i<s.steps.length-1?arrow:''}${k==after?`<div class="test">${pic('lens',110,88)}<b>${s.test[0]}</b><p>${s.test[1]}</p></div>`:''}</li>`).join('')}</ol><p class="end">${s.end}</p></div><button class="btn q" id="save" type="button">${ico('save')}${s.save}</button>`;
 }
-// The tabs in Get Help, in order. The question box comes last, and only where the content has one.
-const helpTabs=T=>[['people',T.help.people[0]],['orgs',T.help.orgs[0]],...T.help.ask?[['ask',T.help.ask.h]]:[]];
+// The tabs in Get Help, in order. People and the question box are there only where the content has them.
+const helpTabs=T=>[...T.help.people?[['people',T.help.people[0]]]:[],['orgs',T.help.orgs[0]],...T.help.ask?[['ask',T.help.ask.h]]:[]];
 function view(T,o){
- const parts=partsOf(T),film=o.film&&T.video.film;
+ const parts=partsOf(T),film=o.film&&T.video.film,tabs=helpTabs(T);
  const fill=s=>s.replace('{v}',mins(film?film.seconds:o.seconds)).replace('{n}',T.help.more.length);
  const next=k=>{const n=parts[parts.indexOf(k)+1];return n?`<p class="next"><a href="#${n}">${T.nextTab}${T.parts[n]} →</a></p>`:''};
  const hint=(i,d)=>`<span class="hint h${i}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${T.hint[i].replace('{n}',parts.length)}</span>`;
@@ -46,11 +46,11 @@ ${next('learn')}</div></section>
 <section id="p-assess">${band(T.assess)}<div class="w body"><div id="quiz"><noscript><p class="nojs">${T.needsScript}</p></noscript><ol>${T.assess.q.map(([q,opts,c,why])=>`<li><p><b>${q}</b></p><ul>${opts.map(x=>`<li>${x}</li>`).join('')}</ul><p>${T.assess.right} <b>${opts[c]}.</b> ${why}</p></li>`).join('')}</ol></div>${next('assess')}</div></section>
 
 ${T.apply?`<section id="p-apply">${band(T.apply)}<div class="w body">
-<div class="card tool"><div><h3>${T.apply.name}</h3><p class="small">${T.apply.by}</p><p>${T.apply.d}</p><ul>${T.apply.facts.map(f=>`<li>${f}</li>`).join('')}</ul><a class="btn" id="tool" href="${T.apply.url}" ${ext}>${T.apply.open}</a></div><div class="shot">${svg(640,360,videoArt[3]({...T.kinds},T.video.art))}</div></div>${next('apply')}</div></section>`:''}
+<div class="card tool"><div><h3>${T.apply.name}</h3><p class="small">${T.apply.by}</p><p>${T.apply.d}</p>${T.apply.factsH?`<p class="fh">${T.apply.factsH}</p>`:''}<ul>${T.apply.facts.map(f=>`<li>${f}</li>`).join('')}</ul>${T.apply.url?`<a class="btn" id="tool" href="${T.apply.url}" ${ext}>${T.apply.open}</a>${T.apply.login?`<p class="small">${T.apply.login}</p>`:''}`:`<span class="btn off" id="tool">${T.apply.open}</span><p class="small">${T.apply.soon}</p>`}</div><div class="shot">${svg(640,360,videoArt[3]({...T.kinds},T.video.art))}</div></div>${next('apply')}</div></section>`:''}
 
 <section id="p-help">${band(T.help)}<div class="w body">
-<div class="tabs three" role="tablist">${helpTabs(T).map(([k,h])=>`<button role="tab" id="tab-${k}" aria-controls="pane-${k}" data-help="${k}">${ico(k)}<b>${h}</b></button>`).join('')}</div>
-<div id="pane-people" role="tabpanel" aria-labelledby="tab-people"><h3 class="grp">${T.help.people[0]}</h3><div class="cards">${T.help.people[1].map(p=>`<div class="card"><h4>${p[0]}</h4><p class="role">${p[1]}</p><p>${p[2]}</p><a class="btn q" href="${esc(p[3])}" ${ext}>${p[4]}</a></div>`).join('')}</div>${directory(T.help.people[2]||T.help.orgs[3])}</div>
+<div class="tabs ${tabs.length>2?'three':'two'}" role="tablist">${tabs.map(([k,h])=>`<button role="tab" id="tab-${k}" aria-controls="pane-${k}" data-help="${k}">${ico(k)}<b>${h}</b></button>`).join('')}</div>
+${T.help.people?`<div id="pane-people" role="tabpanel" aria-labelledby="tab-people"><h3 class="grp">${T.help.people[0]}</h3><div class="cards">${T.help.people[1].map(p=>`<div class="card"><h4>${p[0]}</h4><p class="role">${p[1]}</p><p>${p[2]}</p><a class="btn q" href="${esc(p[3])}" ${ext}>${p[4]}</a></div>`).join('')}</div>${directory(T.help.people[2]||T.help.orgs[3])}</div>`:''}
 <div id="pane-orgs" role="tabpanel" aria-labelledby="tab-orgs"><h3 class="grp">${T.help.orgs[0]}</h3><div class="orgs">${T.help.orgs[1].map(([k,n,d])=>`<a class="card" href="https://www.indiapartnernetwork.org/wp/directory/?hp_listing=${k}" ${ext}><span class="logo"><img src="${o.LOGOS[k]}" alt=""></span><b>${n}</b><span>${d}</span></a>`).join('')}</div>${directory(T.help.orgs[3])}</div>
 ${T.help.ask?`<div id="pane-ask" role="tabpanel" aria-labelledby="tab-ask"><h3 class="grp">${T.help.ask.h}</h3>${askBox(T)}</div>`:''}</div></section>
 </main>`;

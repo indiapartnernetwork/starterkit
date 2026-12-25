@@ -2,17 +2,31 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
  <url>
   <loc>https://starterkit.indiapartnernetwork.org/</loc>
-  <lastmod>2026-12-24</lastmod>
+  <lastmod>2026-12-25</lastmod>
   <xhtml:link rel="alternate" hreflang="en" href="https://starterkit.indiapartnernetwork.org/"/>
   <xhtml:link rel="alternate" hreflang="hi" href="https://starterkit.indiapartnernetwork.org/hi/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://starterkit.indiapartnernetwork.org/"/>
  </url>
  <url>
   <loc>https://starterkit.indiapartnernetwork.org/hi/</loc>
-  <lastmod>2026-12-24</lastmod>
+  <lastmod>2026-12-25</lastmod>
   <xhtml:link rel="alternate" hreflang="en" href="https://starterkit.indiapartnernetwork.org/"/>
   <xhtml:link rel="alternate" hreflang="hi" href="https://starterkit.indiapartnernetwork.org/hi/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://starterkit.indiapartnernetwork.org/"/>
+ </url>
+ <url>
+  <loc>https://starterkit.indiapartnernetwork.org/dpdp/</loc>
+  <lastmod>2026-12-25</lastmod>
+  <xhtml:link rel="alternate" hreflang="en" href="https://starterkit.indiapartnernetwork.org/dpdp/"/>
+  <xhtml:link rel="alternate" hreflang="hi" href="https://starterkit.indiapartnernetwork.org/dpdp/hi/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://starterkit.indiapartnernetwork.org/dpdp/"/>
+ </url>
+ <url>
+  <loc>https://starterkit.indiapartnernetwork.org/dpdp/hi/</loc>
+  <lastmod>2026-12-25</lastmod>
+  <xhtml:link rel="alternate" hreflang="en" href="https://starterkit.indiapartnernetwork.org/dpdp/"/>
+  <xhtml:link rel="alternate" hreflang="hi" href="https://starterkit.indiapartnernetwork.org/dpdp/hi/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://starterkit.indiapartnernetwork.org/dpdp/"/>
  </url>
  <url>
   <loc>https://starterkit.indiapartnernetwork.org/theory-of-change/</loc>
