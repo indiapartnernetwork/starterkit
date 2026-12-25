@@ -62,6 +62,7 @@ h4{margin:0;font-size:20px;line-height:1.35;font-weight:600;color:var(--navy)}.c
 .ask summary{list-style-position:outside;margin-inline-start:18px}.said button{border:0;background:none;padding:0;color:var(--navy);text-decoration:underline;text-underline-offset:3px;cursor:pointer}.hit{outline:0;scroll-margin:90px 0 20px}.hit details{margin-top:16px;border:0;border-radius:8px;background:var(--wash);padding-inline:16px}.hit summary{font-weight:600}
 .all{border:0;border-top:1px solid var(--line);background:none;width:100%;text-align:start;padding:12px 0 0;min-height:44px;color:var(--navy);font-size:15px;font-weight:500;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .prog{height:6px;background:var(--line);border-radius:3px;max-width:680px;margin:0 0 12px}.prog i{display:block;height:100%;background:var(--or);border-radius:3px;transition:width .3s}
+.at{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:680px;min-height:44px;margin-bottom:8px}.at p{margin:0}
 table{border-collapse:collapse;width:100%;margin:8px 0 24px;font-size:16px;line-height:1.5}
 th,td{text-align:start;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--line)}th{color:var(--soft);font-weight:500}td:first-child{font-weight:600;color:var(--navy)}
 article li{margin-bottom:12px;padding-inline-start:4px}article li b{font-weight:600;color:var(--navy)}article ol,article ul{padding-inline-start:24px;margin:0 0 20px}
@@ -196,12 +197,12 @@ function quiz(focus){
  const Q=T.assess.q,n=Q.length,i=S.q,box=$('#quiz');
  if(i>=n){const right=Q.filter((q,k)=>S.ans[k]===q[2]).length,miss=Q.map((q,k)=>[q,k]).filter(([q,k])=>S.ans[k]!==q[2]);
   box.innerHTML=`<div class="res" id="res" tabindex="-1"><h3>${T.assess.score(right,n)}</h3><p>${T.assess.res[right<4?0:right<6?1:2]}</p>${miss.length?`<p class="rv">${T.assess.review}</p><ul>${[...new Set(miss.map(([q])=>q[4]))].map(r=>`<li><a href="#learn" data-ref="${r}">${T.article.find(a=>a[0]==r)[1]}</a></li>`).join('')}</ul>`:''}${T.learn.summary?`<p><a href="#learn" data-summary>${T.learn.summary.link}</a></p>`:''}<div class="row">${T.apply?`<a class="btn" href="#apply">${T.assess.next}</a>`:''}<button class="btn q" id="again">${T.assess.again}</button></div><p><a href="https://www.indiapartnernetwork.org/assessment/assessment-detail/e8c830b0-7e75-4e5c-94cc-3f2e9a556554?backBtnRoute=toAssessmentList" ${ext}>${T.assess.org}</a></p></div>`;
-  $('#again').onclick=()=>{S.ans=[];S.q=0;save();quiz(1)};
  }else{const[q,o,c,why]=Q[i],a=S.ans[i],d=a!=null;
-  box.innerHTML=`<div class="prog" aria-hidden="true"><i style="width:${(i+(d?1:0))/n*100}%"></i></div><p class="small">${T.assess.progress(i+1,n)}</p><fieldset><legend id="res" tabindex="-1">${q}</legend>${o.map((x,j)=>`<button class="opt ${d&&j==c?'y':d&&j==a?'n':''}" data-o="${j}" ${d?'disabled':''}>${d&&j==c?'✓ ':d&&j==a?'✗ ':''}${x}</button>`).join('')}<p class="fb" role="status">${d?`<b>${a==c?T.assess.right:T.assess.wrong}</b> ${why}`:''}</p>${d?`<button class="btn" id="nq">${i==n-1?T.assess.finish:T.assess.nextQ}</button>`:''}</fieldset>`;
+  box.innerHTML=`<div class="prog" aria-hidden="true"><i style="width:${(i+(d?1:0))/n*100}%"></i></div><div class="at"><p class="small">${T.assess.progress(i+1,n)}</p>${i||d?`<button class="fold" id="again" type="button">${T.assess.again}</button>`:''}</div><fieldset><legend id="res" tabindex="-1">${q}</legend>${o.map((x,j)=>`<button class="opt ${d&&j==c?'y':d&&j==a?'n':''}" data-o="${j}" ${d?'disabled':''}>${d&&j==c?'✓ ':d&&j==a?'✗ ':''}${x}</button>`).join('')}<p class="fb" role="status">${d?`<b>${a==c?T.assess.right:T.assess.wrong}</b> ${why}`:''}</p>${d?`<button class="btn" id="nq">${i==n-1?T.assess.finish:T.assess.nextQ}</button>`:''}</fieldset>`;
   $$('.opt').forEach(b=>b.onclick=()=>{S.ans[i]=+b.dataset.o;save();quiz();$('#nq').focus({preventScroll:true})});
   if(d)$('#nq').onclick=()=>{S.q++;save();quiz(1);if(S.q==n)tell('Quiz Finished')};
  }
+ if($('#again'))$('#again').onclick=()=>{S.ans=[];S.q=0;save();quiz(1)}; // back to the first question, with every answer cleared
  if(focus)$('#res').focus({preventScroll:true});
  $$('[data-summary]').forEach(a=>a.onclick=()=>setTab('summary'));
  $$('[data-ref]').forEach(a=>a.onclick=()=>{setTab('read');$('#a-'+a.dataset.ref).open=true;setTimeout(()=>$('#a-'+a.dataset.ref).scrollIntoView(),50)});

@@ -133,7 +133,7 @@ assess:{h:'Check your understanding',p:'Seven short questions about a different 
   ['When should the team change its theory of change?',['Never, once a funder has approved it','Only when the grant ends','When they learn something that does not fit it'],2,'It is a working document. Review it at least once a year, and whenever the field surprises you.','mistakes']],
  right:'Correct.',wrong:'Not quite.',review:'Worth another look:',score:(a,b)=>`You got ${a} of ${b} right.`,
  res:['Watch the video or read the article once more, and then try again. The difference between outputs and outcomes is the best place to start.','You have the main idea. Look again at the ones you missed, and then draft your own.','You are ready to use this. If you have not drafted your own yet, do that next.'],
- again:'Try again',nextQ:'Next question',finish:'See your result',next:'Draft your own',org:'See how your whole organisation is doing on monitoring and evaluation',progress:(a,b)=>`Question ${a} of ${b}`}
+ again:'Start again',nextQ:'Next question',finish:'See your result',next:'Draft your own',org:'See how your whole organisation is doing on monitoring and evaluation',progress:(a,b)=>`Question ${a} of ${b}`}
 };
 
 const hi = {
@@ -269,6 +269,6 @@ assess:{h:'अपनी समझ परखें',p:'एक दूसरी स
   ['टीम को अपनी थ्योरी ऑफ चेंज कब बदलनी चाहिए?',['फंडर की मंज़ूरी के बाद कभी नहीं','सिर्फ़ अनुदान ख़त्म होने पर','जब कुछ ऐसा पता चले जो उससे मेल न खाए'],2,'यह रोज़ के काम का दस्तावेज़ है। साल में कम से कम एक बार, और फ़ील्ड में कुछ अनपेक्षित होने पर इसे फिर देखें।','mistakes']],
  right:'सही।',wrong:'यह सही नहीं है।',review:'इन्हें एक बार फिर देखें:',score:(a,b)=>`${b} में से ${a} जवाब सही हैं।`,
  res:['वीडियो या लेख को एक बार फिर देखें, और दोबारा कोशिश करें। आउटपुट और आउटकम के फ़र्क़ से शुरू करना सबसे अच्छा रहेगा।','मुख्य बात आप समझ गए हैं। जो सवाल छूटे, उन्हें फिर देखें, और फिर अपना मसौदा बनाएँ।','आप इसे इस्तेमाल करने के लिए तैयार हैं। अगर अपना मसौदा अभी नहीं बनाया, तो अब बनाएँ।'],
- again:'फिर कोशिश करें',nextQ:'अगला सवाल',finish:'नतीजा देखें',next:'अपना मसौदा बनाएँ',org:'देखें कि मॉनिटरिंग और मूल्यांकन में आपकी पूरी संस्था कहाँ है',progress:(a,b)=>`${b} में से सवाल ${a}`}
+ again:'फिर से शुरू करें',nextQ:'अगला सवाल',finish:'नतीजा देखें',next:'अपना मसौदा बनाएँ',org:'देखें कि मॉनिटरिंग और मूल्यांकन में आपकी पूरी संस्था कहाँ है',progress:(a,b)=>`${b} में से सवाल ${a}`}
 };
 module.exports={en,hi};
