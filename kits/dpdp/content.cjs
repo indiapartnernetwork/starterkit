@@ -95,7 +95,7 @@ apply:{h:'Check how ready you are',p:'Answer some questions about how your NGO h
  open:'Open the Readiness Navigator',url:'https://dpdp.projecttech4dev.org/assess'},
 help:{h:'Get help',p:'Find organisations that can help, or ask a question and get a quick answer.',
  // The question box. Each question: id, question, answer, where to go next (a lesson id, "apply" for the app, or both), ids of related questions, and other ways people ask it, split by |.
- ask:{h:'Ask a question',p:'Get a quick answer about the DPDP Act. What you type stays on your device. The answers are general guidance, not legal advice.',
+ ask:{h:'Ask a question',p:'Get a quick answer about the DPDP Act. What you type stays on your device. <b class="alert">The answers are general guidance, not legal advice.</b>',
   label:'Your question',hint:'Type your question here',go:'Ask',first:'People often ask',next:'Related questions',near:'Closest questions',every:'All questions',all:'See all {n} questions',less:'Show fewer',more:'Read more: ',
   try:'Want to know where you stand? Use the {app}.',
   unsure:['Did you mean one of these?','If not, try asking in other words.'],
@@ -250,7 +250,7 @@ apply:{h:'जाँचें कि आप कितने तैयार ह�
  open:'Readiness Navigator खोलें',url:'https://dpdp.projecttech4dev.org/assess'},
 help:{h:'मदद लें',p:'ऐसी संस्थाएँ खोजें जो मदद कर सकती हैं, या सवाल पूछें और तुरंत जवाब पाएँ।',
  // सवाल बॉक्स। The same questions as in English, in the same order. The other ways people ask include Hindi typed in English letters, and English words.
- ask:{h:'सवाल पूछें',p:'DPDP क़ानून के बारे में तुरंत जवाब पाएँ। आप जो लिखते हैं, वह आपके डिवाइस पर ही रहता है। ये जवाब सामान्य जानकारी हैं, क़ानूनी सलाह नहीं।',
+ ask:{h:'सवाल पूछें',p:'DPDP क़ानून के बारे में तुरंत जवाब पाएँ। आप जो लिखते हैं, वह आपके डिवाइस पर ही रहता है। <b class="alert">ये जवाब सामान्य जानकारी हैं, क़ानूनी सलाह नहीं।</b>',
   label:'आपका सवाल',hint:'अपना सवाल यहाँ लिखें',go:'पूछें',first:'लोग अक्सर पूछते हैं',next:'इससे जुड़े सवाल',near:'मिलते-जुलते सवाल',every:'सभी सवाल',all:'सभी {n} सवाल देखें',less:'कम दिखाएँ',more:'और पढ़ें: ',
   try:'जानना चाहते हैं कि आप कितने तैयार हैं? {app} इस्तेमाल करें।',
   unsure:['क्या आप इनमें से कुछ पूछ रहे हैं?','अगर नहीं, तो दूसरे शब्दों में पूछकर देखें।'],
