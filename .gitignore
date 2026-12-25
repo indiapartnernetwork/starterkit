@@ -4,3 +4,5 @@ node_modules/
 /kits/*/frames-*/
 /kits/*/video-*.mp4
 /site-source/shots/
+/kits/*/review-*.html
+/kits/*/brief.md

@@ -35,6 +35,8 @@ If the front page's heading or its four points change, run `node make-previews.c
 
 A new kit also needs an icon in `site-source/icons/`, named after its folder.
 
+Kits are made and changed with the Starter Kit skill for Claude. `kit.json` records the version used: see [`template/README.md`](template/README.md).
+
 Commit the changed files, including `docs/`, to `main`. [`template/README.md`](template/README.md) explains each file, and how to make a new kit. After a change in `template/`, build and test every kit.
 
 ## First-time setup
