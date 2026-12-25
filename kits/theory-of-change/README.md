@@ -15,6 +15,7 @@ If anything still needs doing, the build lists it at the end. Do not publish unt
 | `page.html` | The styles and behaviour shared by all kits. |
 | `art.js` | The drawings for the Overview chain and the video. |
 | `film` under `video` in `content.cjs` | Optional. The film's YouTube `id`, its length and the words on screen. The live page then plays it from YouTube in place of the narrated scenes, with `assets/film-<language>.webp` as the picture before it starts. The offline copy keeps the narrated scenes. Allow embedding on YouTube. |
+| `summary` under `learn` in `content.cjs` | Optional. The Summary tab in Learn: the topic in one picture, with real text that can be translated. The drawings are `assets/summary-<language>-<step>.webp` (324 by 214, on white), with `-left` and `-right` beside the title (82 and 105 by 110) and `-lens` (110 by 88). The "Save as picture" button draws the tall version on the person's own device. |
 | `assets/` | IPN logo, organisation logos, fonts, preview images, narration and its timings. |
 | `build.cjs` | Joins everything. It needs only Node. |
 | `test.cjs` | Opens every page offline on desktop and phone widths and clicks through it, then reads it with scripts off: `node test.cjs` (needs Playwright). |

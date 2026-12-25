@@ -15,6 +15,7 @@ const names=Object.fromEntries(langs.map(l=>[l,all[l].name]));
 const times=Object.fromEntries(langs.map(l=>[l,{v:JSON.parse(read(`assets/${l}-v.json`))}]));
 const LOGO='data:image/png;base64,'+b64('assets/logo.png');
 const LOGOS=Object.fromEntries(langs.flatMap(l=>all[l].help.orgs[1].map(o=>o[0])).map(k=>[k,'data:image/png;base64,'+b64(`assets/org-${k}.png`)]));
+const PICS=Object.fromEntries(langs.map(l=>[l,Object.fromEntries(fs.readdirSync('assets').filter(f=>f.startsWith(`summary-${l}-`)).map(f=>[f.slice(9+l.length,-5),'data:image/webp;base64,'+b64('assets/'+f)]))])); // the drawings in the Summary tab
 const fonts=[['Merriweather','merriweather-latin-wght-normal','U+0000-00FF,U+2000-206F'],
  ['Rubik','rubik-latin-wght-normal','U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215'],
  ['Noto Sans Devanagari','noto-sans-devanagari-devanagari-wght-normal','U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF']]
@@ -46,8 +47,8 @@ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').repl
 function make(out,main,has,pages){
  const T=all[main],shared={names,home,updated:kit.updated};
  const settings=[`const KIT=${inline(kit.id)},PAGES=${inline(pages)},LIVE=${kit.live};`];
- if(!pages)settings.push(`const NAMES=${inline(names)},HOME=${inline(home)},UPDATED=${inline(kit.updated)},LOGO=${inline(LOGO)},LOGOS=${inline(LOGOS)};`);
- const parts={'/*LANG*/':main,'<!--HEAD-->':head(main,!pages),'<!--BODY-->':view(T,{...shared,lang:main,seconds:times[main].v.d,LOGO,LOGOS,pages,film:pages&&T.video.film&&'data:image/webp;base64,'+b64(`assets/film-${main}.webp`)}),
+ if(!pages)settings.push(`const NAMES=${inline(names)},HOME=${inline(home)},UPDATED=${inline(kit.updated)},LOGO=${inline(LOGO)},LOGOS=${inline(LOGOS)},PICS=${inline(PICS)};`);
+ const parts={'/*LANG*/':main,'<!--HEAD-->':head(main,!pages),'<!--BODY-->':view(T,{...shared,lang:main,seconds:times[main].v.d,LOGO,LOGOS,PICS:PICS[main],pages,film:pages&&T.video.film&&'data:image/webp;base64,'+b64(`assets/film-${main}.webp`)}),
   '/*TIMES*/':inline(Object.fromEntries(has.map(l=>[l,times[l]]))),'/*CONTENT*/':has.map(block).join('\n')+`\nconst T_ALL={${has.join()}};`,'/*SETTINGS*/':settings.join('\n'),
   '/*VIEW*/':viewJs,'/*ART*/':artJs,'/*FONTS*/':fonts,'<!--ANALYTICS-->':pages?read('../../analytics/loader.html').trim().replace('{{KIT}}',kit.id):'','<!--AUDIO-->':has.filter(l=>!pages||!all[l].video.film).map(l=>`<script type="text/plain" id="m-${l}-v">${b64(`assets/${l}-v.mp3`)}</script>`).join('\n')};
  let h=template;for(const k in parts){if(h.split(k).length!=2)throw Error(k+' should appear once in page.html');h=h.replace(k,()=>parts[k])}
