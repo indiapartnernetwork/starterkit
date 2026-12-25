@@ -14,7 +14,7 @@ const open=async({blocked,host=LIVE,width=1200}={})=>{const c=await b.newContext
 const settle=async(p,sent)=>{for(let n=-1,i=0;i<20&&(n!=sent.length||!n);i++){n=sent.length;await p.waitForTimeout(1300)}};
 const TYPED='Zzqxv wplkj';
 const walk=async(p,T)=>{ // everything a visitor can do that is counted
- await p.click('a[href="#learn"].btn');await p.click('#tab-watch');await p.click('#vbig');await p.waitForTimeout(400);if(await p.$('#vplay')){await p.click('#vplay');await p.click('#vplay');await p.waitForTimeout(200);await p.click('#vplay')}
+ await p.click('a[href="#learn"].btn');await p.click('#tab-watch');if(await p.$('#vbig')){await p.click('#vbig');await p.waitForTimeout(400)}if(await p.$('#vplay')){await p.click('#vplay');await p.click('#vplay');await p.waitForTimeout(200);await p.click('#vplay')}
  await p.click('nav a[href="#assess"]');for(const q of T.assess.q){await p.click(`[data-o="${q[2]}"]`);await p.click('#nq')}
  if(T.apply){await p.click('nav a[href="#apply"]');if(await p.$('a#tool'))await p.click('a#tool')}
  await p.click('nav a[href="#help"]');if(T.help.people)await p.click('.cards a');await p.click('#tab-orgs');await p.click('.orgs a');await p.click('#pane-orgs .directory');
@@ -22,7 +22,7 @@ const walk=async(p,T)=>{ // everything a visitor can do that is counted
 await Promise.all(kits.flatMap(k=>{const all=require(path.resolve('kits',k,'content.cjs')),kit=require(path.resolve('kits',k,'kit.json'));return Object.entries(kit.languages).map(async([l,dir])=>{
  const {c,p,sent,other,bad}=await open(),T=all[l],no=(x,m)=>x||bad.push(m);await p.goto(LIVE+k+'/'+dir);await walk(p,T);await settle(p,sent);
  const ours=sent.filter(e=>/^Starter Kit|IPN Page/.test(e.event_type)),got=ours.map(e=>e.event_type.replace('Starter Kit ','')+[' '+(e.event_properties.section||e.event_properties.format||e.event_properties.link_type||e.event_properties.help_tab||'')].join('').trimEnd());
- const want=['[Amplitude] IPN Page Viewed','Section Opened learn','Format Opened watch','Video Played','Section Opened assess','Quiz Finished',...T.apply?['Section Opened apply',...T.apply.url?['App Opened']:[]]:[],'Section Opened help',...T.help.people?['Directory Opened consultant','Help Tab Opened organisations']:[],'Directory Opened organisation','Directory Opened directory_button',...T.help.ask?['Help Tab Opened ask','Question Asked','Help Tab Opened '+(T.help.people?'people':'organisations')]:[]];
+ const want=['[Amplitude] IPN Page Viewed','Section Opened learn','Format Opened watch',...T.video.film&&!T.video.film.id&&!T.video.scenes?[]:['Video Played'],'Section Opened assess','Quiz Finished',...T.apply?['Section Opened apply',...T.apply.url?['App Opened']:[]]:[],'Section Opened help',...T.help.people?['Directory Opened consultant','Help Tab Opened organisations']:[],'Directory Opened organisation','Directory Opened directory_button',...T.help.ask?['Help Tab Opened ask','Question Asked','Help Tab Opened '+(T.help.people?'people':'organisations')]:[]];
  no(ours.find(e=>e.event_properties.section=='help')?.event_properties.help_tab==(T.help.people?'people':'organisations'),'Get Help did not say which tab');no(!/zzqxv|wplkj/i.test(JSON.stringify(sent)),'typed question was sent');
  no(JSON.stringify(got)==JSON.stringify(want),'sent '+got.join(', '));
  no(ours.every(e=>e.event_properties.kit==k&&e.event_properties.language==l),'wrong kit or language');

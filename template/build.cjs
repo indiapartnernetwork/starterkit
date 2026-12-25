@@ -25,9 +25,13 @@ const still=l=>`assets/film-${all[l].video.film.still||l}.webp`,noStill=`<svg xm
 const filmOf=(l,site)=>{const f=all[l].video.film;if(!f||spoken.includes(l)&&!(site&&f.id))return;return fs.existsSync(still(l))?'data:image/webp;base64,'+b64(still(l)):'data:image/svg+xml;base64,'+Buffer.from(noStill).toString('base64')}; // the picture shown before the film starts, or nothing where the page plays the narrated scenes
 const own=f=>path.join(TEMPLATE,f);
 const LOGO='data:image/png;base64,'+b64(own('assets/logo.png'));
+{const none=[...new Set(langs.flatMap(l=>all[l].help.orgs[1].map(o=>`assets/org-${o[0]}.png`)))].filter(f=>!fs.existsSync(f));if(none.length)throw Error('Add the logo of each organisation under Get Help, or take it out of content.cjs: '+none.join(', '))}
 const LOGOS=Object.fromEntries(langs.flatMap(l=>all[l].help.orgs[1].map(o=>o[0])).map(k=>[k,'data:image/png;base64,'+b64(`assets/org-${k}.png`)]));
 const art=l=>all[l].learn.summary?.art||l; // a language can use another one's drawings
 const PICS=Object.fromEntries(langs.map(l=>[l,Object.fromEntries(fs.readdirSync('assets').filter(f=>f.startsWith(`summary-${art(l)}-`)).map(f=>[f.slice(9+art(l).length,-5),'data:image/webp;base64,'+b64('assets/'+f)]))])); // the drawings in the Summary tab
+// Until a drawing is ready, an empty frame stands in for it, so that the words can be reviewed first.
+const undrawn=l=>all[l].learn.summary?[...all[l].learn.summary.steps.map(s=>s[0]),'left','right','lens'].filter(k=>!(k in PICS[l])||PICS[l][k]==NO_PIC):[],NO_PIC='data:image/svg+xml;base64,'+Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 324 214" width="324" height="214"><rect x="4" y="4" width="316" height="206" rx="12" fill="#fff" stroke="#a9bccd" stroke-width="4" stroke-dasharray="12 10"/></svg>').toString('base64');
+for(const l of langs)for(const k of undrawn(l))PICS[l][k]=NO_PIC;
 const fonts=[['Merriweather','merriweather-latin-wght-normal','U+0000-00FF,U+2000-206F'],
  ['Rubik','rubik-latin-wght-normal','U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215'],
  ['Noto Sans Devanagari','noto-sans-devanagari-devanagari-wght-normal','U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF']]
@@ -68,6 +72,7 @@ function make(out,main,has,pages){
  console.log(out,(Buffer.byteLength(h)/1e6).toFixed(2)+' MB');
 }
 
+for(const l of langs)if(!all[l].apply&&JSON.stringify(all[l]).includes('#apply'))throw Error(l+': something links to #apply, but this kit has no Apply tab. Take the link out.');
 // Wording that is the same in every kit. A kit that drifts from it does not build, so an old line cannot slip through.
 const shared=JSON.parse(read(own('shared-words.json'))),drift=langs.flatMap(l=>Object.entries(shared[l]||{}).filter(([k,v])=>{const has=k.split('.').reduce((o,p)=>o?.[p],all[l]);return has!==undefined&&inline(has)!=inline(v)}).map(([k,v])=>`${l} ${k} should be ${inline(v)}`));
 if(drift.length)throw Error('kits/'+kit.id+'/content.cjs differs from template/shared-words.json:\n- '+drift.join('\n- '));
@@ -81,7 +86,7 @@ for(const l of langs){
 }
 make('starter-kit.html',langs[0],langs,null);
 
-const todo=[];for(const l of langs){if(all[l].video.film&&!all[l].video.film.id)todo.push(l+': YouTube id of the film');if(all[l].video.film&&!fs.existsSync(still(l)))todo.push(l+': '+still(l)+', the picture shown before the film starts');if(isPlaceholder(all[l].review.who))todo.push(l+': reviewer’s name');if(/\['quote','\[/.test(block(l)))todo.push(l+': expert quote');
+const todo=[];for(const l of langs){if(undrawn(l).length)todo.push(`${l}: drawings for the Summary: ${undrawn(l).join(', ')}`);if(all[l].video.film&&!all[l].video.film.id)todo.push(l+': YouTube id of the film');if(all[l].video.film&&!fs.existsSync(still(l)))todo.push(l+': '+still(l)+', the picture shown before the film starts');if(isPlaceholder(all[l].review.who))todo.push(l+': reviewer’s name');if(/\['quote','\[/.test(block(l)))todo.push(l+': expert quote');
  if(all[l].apply&&!all[l].apply.url)todo.push(l+': address of the app in the Apply tab')}
 if(!kit.live)todo.push('kit.json: set "live" to true for the version you upload');
 console.log('\nStarter Kit skill: '+(madeWith||'no version recorded. This kit was made before the skill.'));

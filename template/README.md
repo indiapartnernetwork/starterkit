@@ -42,16 +42,20 @@ The tabs are always Overview, Learn, Assess, Apply and Get Help, in that order. 
 
 ## Making a new kit
 
-1. Copy the kit folder closest to your topic and give it a new name. Use the same name as the `id` in `kit.json`. Delete everything in its `assets/`, and list only `en` under `languages` until the English is approved.
+1. Copy the kit folder closest to your topic and give it a new name. Use short, plain words, because the name is also the web address, and it should not change once the kit is live. Empty the copy's `assets/`, except for the logos of organisations that stay. In `kit.json`, change every field: the `id` (the same as the folder), `updated`, `subject`, `citations` and `skill`, and list only `en` under `languages` until the English is approved.
 2. Rewrite `content.cjs`. Write it in English first. Translate only after the product lead has reviewed the English, because every later change has to be made in each language. Keep the same shape in every language. Write `seo.title` as the question people type, and `seo.desc` in about 150 characters. Word the lesson headings the way people ask.
-3. In `apply`, describe the app for the topic. If its link is not ready, leave `url` empty: the button turns grey and shows the `soon` text. If the topic has no app, delete the `apply` block and the tab disappears.
+3. In `apply`, describe the app for the topic. If its link is not ready, leave `url` empty: the button turns grey and shows the `soon` text. If the topic has no app, delete the `apply` block and every link to `#apply`, and the tab disappears.
 4. If the topic has its own assessment, put its words and link in `org` under `assess`. Otherwise leave `org` out.
 5. Redraw `heroArt` and `applyArt` in `art.js` for the new running example, and delete `videoArt`.
 6. For new organisations, add each logo to the kit's `assets/` as `org-<name>.png`, where `<name>` is the end of the IPN Directory address after `hp_listing=`.
 7. Describe the film in a `film` block under `video`, and delete `scenes` and `art`. Leave `id` empty until the film is on YouTube: until then the Watch tab says that it is still to come. See “Films” below.
-8. Run `build.cjs`, `make-previews.cjs`, `build.cjs` again, then `test.cjs`.
-9. Add an icon named `<id>.svg` to `site-source/icons/`, then run `build-site.cjs` and `test-site.cjs` there. The new kit appears in the list and the sitemap by itself.
-10. Add the kit to the table in the README at the top of the repository.
+8. Run `build.cjs`, `make-previews.cjs`, `build.cjs` again, then `test.cjs`. The Summary shows empty frames until its drawings are ready.
+9. Make the review file: `node template/build.cjs <id> en`.
+
+Stop here until the kit is approved. The build has put it in `docs/`, where the tests need it, so do not commit yet: once `docs/<id>/` is on `main`, the kit is live. The next steps publish it.
+
+10. Add an icon named `<id>.svg` to `site-source/icons/`, then run `build-site.cjs` and `test-site.cjs` there. The new kit appears in the list and the sitemap by itself.
+11. Add the kit to the table in the README at the top of the repository.
 
 The "Ask a question" box in Get Help is the `ask` block under `help`. It is not AI: it compares what people type with about 20 questions written in advance and shows the closest answer, so it works offline. Each question carries other ways people ask the same thing. When a real question gets no answer or the wrong one, add its wording there. `filler` lists the words to ignore. Get Help has a tab each for People, Organisations and the box, in that order. Leave `ask` out, or `people`, and that tab is not there. A kit without `people` should not mention `{people}` in `none`.
 
