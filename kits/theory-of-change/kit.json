@@ -2,8 +2,9 @@
   "id": "theory-of-change",
   "site": "https://starterkit.indiapartnernetwork.org/",
   "live": true,
-  "updated": "2026-12-24",
+  "updated": "2026-12-26",
   "minutes": 15,
+  "skill": { "updated": "1.0" },
   "subject": "https://en.wikipedia.org/wiki/Theory_of_change",
   "citations": [
     "https://www.thinknpc.org/resource-hub/ten-steps/",
