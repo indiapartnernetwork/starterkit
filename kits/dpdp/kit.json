@@ -2,9 +2,10 @@
   "id": "dpdp",
   "site": "https://starterkit.indiapartnernetwork.org/",
   "live": true,
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "minutes": 15,
   "languages": { "en": "", "hi": "hi/" },
+  "skill": { "updated": "1.0" },
   "subject": "https://en.wikipedia.org/wiki/Digital_Personal_Data_Protection_Act,_2023",
   "citations": [
     "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",

@@ -22,7 +22,7 @@ article:[
   ['p','DPDP stands for Digital Personal Data Protection. <b>Personal data</b> is anything that can identify a person, such as a name, phone number, photo or Aadhaar number.'],
   ['p','The Act applies to NGOs of every size. It covers data on phones, computers and apps. It also covers paper forms once you type, scan or photograph them.'],
   ['p','The idea behind it is simple. People should know what you keep about them, agree to it, and be able to change their mind. Most of the duties start on <b>13 May 2027</b>.'],
-  ['p','It matters for more than the law. When Ravi, a teacher at Titli Pathshala, lost his phone, the names and photos of 200 children were on it, with their parents’ phone numbers. Families had trusted the NGO with those details.']]],
+  ['p','The importance of data protection is not just about following the law: it is a critical matter for any NGO. When Ravi, a teacher at Titli Pathshala, lost his phone, the names and photos of 200 children were on it, with their parents’ phone numbers. Families had trusted the NGO with those details.']]],
  ['know','Step 1: Know what you hold',[
   ['p','Make one list of the personal data you have. Include the people you serve, your staff, volunteers and donors. For each item, ask why you need it.'],
   ['table',[['What Titli Pathshala had','Why it needs it','What it decided'],
@@ -47,7 +47,7 @@ article:[
   ['ul',[
    ['Use one place.','Move lists out of WhatsApp groups and personal phones, and into one shared file or app.'],
    ['Lock it.','Put a password on every phone, laptop and file. Keep a backup.'],
-   ['Limit who can open it.','At Titli Pathshala, three people can. Use a tool that records who opened the data, and keep that record for at least a year.'],
+   ['Limit who can open it.','At Titli Pathshala, three people can. Use a tool that controls who can access the data and records who opened it, and keep that record for at least a year.'],
    ['Check who helps you.','If a survey agency or an app company handles data for you, sign a contract that says how they will protect it. You are still responsible.']]],
   ['p','If data is lost, leaked or seen by the wrong person, tell the people affected and the Data Protection Board without delay. Send the Board a full report within <b>72 hours</b>.'],
   ['p','Fines can be large, up to ₹250 crore for failing to protect data. The Board must consider how serious the failure was, and what you did to put it right.']]],
@@ -66,7 +66,7 @@ article:[
    ['To see how ready you are','<a href="https://dpdp.projecttech4dev.org/" target="_blank" rel="noopener">DPDP Readiness Navigator</a>, by Project Tech4Dev','Free'],
    ['Sample forms and consent guides','<a href="https://www.pacta.in/dpdp-for-non-profit-organisations" target="_blank" rel="noopener">Templates for non-profits</a>, by Pacta','Free'],
    ['Someone to guide you step by step','<a href="https://www.edzola.com/zolashield/" target="_blank" rel="noopener">ZolaShield</a>, by EdZola','Paid'],
-   ['Software to record consent','<a href="https://dpdp.dhwaniris.com/" target="_blank" rel="noopener">Anumati</a>, by Dhwani RIS','Ask for a price']]],
+   ['Software to record consent','<a href="https://dpdp.dhwaniris.com/" target="_blank" rel="noopener">Anumati</a>, by Dhwani RIS','Paid']]],
   ['p','Want to know where you stand? Use the <a href="#apply">DPDP Readiness Navigator</a>.']]]
 ],
 sources:['Sources','The <a href="https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf" target="_blank" rel="noopener">DPDP Act, 2023</a> (sections 3, 5 to 9, 11 to 13 and 33) and the DPDP Rules, 2025 (rules 1, 3, 6 to 10, 12 and 14), as they stood in December 2026. The government <a href="https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2336151" target="_blank" rel="noopener">confirmed the May 2027 date</a> in November 2026. This kit explains the basics and is not legal advice.'],
@@ -178,7 +178,7 @@ article:[
   ['p','DPDP यानी डिजिटल पर्सनल डेटा प्रोटेक्शन। <b>निजी डेटा (पर्सनल डेटा)</b> वह हर जानकारी है जिससे किसी व्यक्ति की पहचान हो सके, जैसे नाम, फ़ोन नंबर, फ़ोटो या आधार नंबर।'],
   ['p','यह क़ानून हर छोटी-बड़ी संस्था पर लागू होता है। इसमें फ़ोन, कंप्यूटर और ऐप में रखा डेटा आता है। काग़ज़ के फ़ॉर्म भी इसमें आ जाते हैं, जब आप उन्हें टाइप या स्कैन करते हैं, या उनकी फ़ोटो लेते हैं।'],
   ['p','इसके पीछे की बात सीधी है। लोगों को पता हो कि आप उनके बारे में क्या रखते हैं, वे इसके लिए राज़ी हों, और बाद में अपना मन बदल सकें। ज़्यादातर ज़िम्मेदारियाँ <b>13 मई 2027</b> से लागू होंगी।'],
-  ['p','यह सिर्फ़ क़ानून की बात नहीं है। तितली पाठशाला के शिक्षक रवि का फ़ोन खो गया, तो उसमें 200 बच्चों के नाम और फ़ोटो, और उनके माता-पिता के फ़ोन नंबर थे। परिवारों ने भरोसा करके यह जानकारी संस्था को दी थी।']]],
+  ['p','डेटा की सुरक्षा सिर्फ़ क़ानून मानने की बात नहीं है: यह हर संस्था के लिए बेहद ज़रूरी है। तितली पाठशाला के शिक्षक रवि का फ़ोन खो गया, तो उसमें 200 बच्चों के नाम और फ़ोटो, और उनके माता-पिता के फ़ोन नंबर थे। परिवारों ने भरोसा करके यह जानकारी संस्था को दी थी।']]],
  ['know','क़दम 1: जानें कि आपके पास क्या है',[
   ['p','आपके पास जो भी निजी डेटा है, उसकी एक सूची बनाएँ। इसमें उन लोगों को रखें जिनके लिए आप काम करते हैं, और अपने कर्मचारियों, स्वयंसेवकों और दानदाताओं को भी। हर चीज़ के लिए पूछें कि वह क्यों चाहिए।'],
   ['table',[['तितली पाठशाला के पास क्या था','क्यों चाहिए','क्या तय किया'],
@@ -203,7 +203,7 @@ article:[
   ['ul',[
    ['एक जगह रखें।','सूचियों को WhatsApp ग्रुप और निजी फ़ोन से हटाकर एक साझा फ़ाइल या ऐप में रखें।'],
    ['ताला लगाएँ।','हर फ़ोन, लैपटॉप और फ़ाइल पर पासवर्ड लगाएँ। एक बैकअप रखें।'],
-   ['तय करें कि कौन खोल सकता है।','तितली पाठशाला में सिर्फ़ तीन लोग खोल सकते हैं। ऐसा टूल चुनें जो दर्ज करे कि डेटा किसने खोला, और यह रिकॉर्ड कम से कम एक साल रखें।'],
+   ['तय करें कि कौन खोल सकता है।','तितली पाठशाला में सिर्फ़ तीन लोग खोल सकते हैं। ऐसा टूल चुनें जिसमें आप तय कर सकें कि डेटा कौन देख सकता है, और जो दर्ज करे कि डेटा किसने खोला। यह रिकॉर्ड कम से कम एक साल रखें।'],
    ['जो आपकी मदद करते हैं, उन्हें भी जाँचें।','अगर कोई सर्वे एजेंसी या ऐप कंपनी आपका डेटा सँभालती है, तो लिखित अनुबंध करें कि वह उसे कैसे सुरक्षित रखेगी। ज़िम्मेदारी फिर भी आपकी है।']]],
   ['p','अगर डेटा खो जाए, लीक हो जाए या ग़लत हाथ में पड़ जाए, तो जिन लोगों का डेटा है उन्हें और डेटा संरक्षण बोर्ड को बिना देर किए बताएँ। बोर्ड को <b>72 घंटे</b> के अंदर पूरी रिपोर्ट भेजें।'],
   ['p','जुर्माना बड़ा हो सकता है। डेटा सुरक्षित न रखने पर यह ₹250 करोड़ तक जा सकता है। पर बोर्ड को यह देखना होता है कि चूक कितनी गंभीर थी, और आपने उसे सुधारने के लिए क्या किया।']]],
@@ -222,7 +222,7 @@ article:[
    ['जानना कि आप कितने तैयार हैं','Project Tech4Dev का <a href="https://dpdp.projecttech4dev.org/" target="_blank" rel="noopener">DPDP Readiness Navigator</a>','मुफ़्त'],
    ['फ़ॉर्म के नमूने और सहमति की गाइड','Pacta के <a href="https://www.pacta.in/dpdp-for-non-profit-organisations" target="_blank" rel="noopener">टेम्पलेट</a>','मुफ़्त'],
    ['कोई जो क़दम-क़दम पर साथ दे','EdZola का <a href="https://www.edzola.com/zolashield/" target="_blank" rel="noopener">ZolaShield</a>','पैसे लगेंगे'],
-   ['सहमति दर्ज करने का सॉफ़्टवेयर','Dhwani RIS का <a href="https://dpdp.dhwaniris.com/" target="_blank" rel="noopener">Anumati</a>','क़ीमत पूछें']]],
+   ['सहमति दर्ज करने का सॉफ़्टवेयर','Dhwani RIS का <a href="https://dpdp.dhwaniris.com/" target="_blank" rel="noopener">Anumati</a>','पैसे लगेंगे']]],
   ['p','जानना चाहते हैं कि आप कितने तैयार हैं? <a href="#apply">DPDP Readiness Navigator</a> इस्तेमाल करें।']]]
 ],
 sources:['स्रोत','<a href="https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf" target="_blank" rel="noopener">DPDP अधिनियम, 2023</a> (धारा 3, 5 से 9, 11 से 13 और 33) और DPDP नियम, 2025 (नियम 1, 3, 6 से 10, 12 और 14), जैसे वे दिसंबर 2026 में थे। सरकार ने नवंबर 2026 में <a href="https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2336151" target="_blank" rel="noopener">मई 2027 की तारीख़ की पुष्टि की</a>। यह किट बुनियादी बातें समझाती है। यह क़ानूनी सलाह नहीं है।'],
